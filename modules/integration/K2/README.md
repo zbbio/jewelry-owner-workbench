@@ -28,4 +28,4 @@ python -B tests/fullhost.py --evidence (Join-Path $env:TEMP ("k2-host-"+[guid]::
 python -B tools/integrate.py rollback --host $h
 python -B tools/verify_delta.py --evidence (Join-Path $env:TEMP ("k2-delta-"+[guid]::NewGuid()+".json"))
 ~~~
-浏览器测试复用 K1 已签收的本地夹具及 test-fullhost/tty_pair.py，后者只处理临时空店配对，不落配对值。需本机 Python（含 websocket-client）、Node 23、Chrome、K1 交件、P1 原 ZIP 与既有 npm 离线缓存。接件包不是第二个宿主发行包。更多见 [接入与回退](tools/接入与回退.md)。
+浏览器测试需要 K1 本地夹具和 `test-fullhost/tty_pair.py`；该脚本只处理临时空店配对，不落配对值。需本机 Python（含 websocket-client）、Node 23、Chrome、K1 交件、P1 原 ZIP 与既有 npm 离线缓存。接件包不是第二个宿主发行包。更多见 [接入与回退](tools/接入与回退.md)。

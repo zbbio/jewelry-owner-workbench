@@ -16,7 +16,7 @@
 - 内容：三镜头清单，`produced=false`，不生成或发布视频。
 - 便携：相对数据目录、双端口统一、启动/停止/环境自查/数据恢复 CMD 和 Python 启动器；密钥首次在本机页面录入、Windows DPAPI 加密，不写到手机或源码。
 
-当前 `app/agent.mjs` 复用既有 fetch DeepSeek 的实现；没有把本次同步冒称为新增完成 Agents SDK 集成。
+`app/agent.mjs` 通过 fetch 调用 DeepSeek。
 
 ## 源码方式运行
 
