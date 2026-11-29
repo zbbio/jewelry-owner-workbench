@@ -169,7 +169,7 @@ export function createUploadedImageWorkflow({
   const work=dispatch(name,args,ctx);inflight.add(work);
   return work.finally(()=>inflight.delete(work));
  }
- async function handleHttp(req,res,url,{scope}={}){
+ async function handleHttp(req,res,url,{scope,conversation}={}){
   if(url.pathname!=='/style-image'&&!url.pathname.startsWith('/style-image/'))return false;
   if(!['GET','HEAD'].includes(req.method))return json(req,res,405,{code:'IMAGE_MEDIA_READ_ONLY'});
   const missing=()=>json(req,res,404,{code:'IMAGE_MEDIA_NOT_AVAILABLE'});
@@ -186,7 +186,8 @@ export function createUploadedImageWorkflow({
    if(kind==='watch'&&item===undefined){
     const job=present(engine.status(ctx,id));
     engine.media(ctx,{jobId:id,kind:'original',version:1});
-    const picture=(url,label)=>'<figure><figcaption>'+label+'</figcaption><a href="'+escapeHtml(url)+'"><img src="'+escapeHtml(url)+'" alt="'+label+'"></a></figure>';
+    const mediaUrl=url=>conversation?url+'?'+new URLSearchParams({conversation}):url;
+    const picture=(url,label)=>'<figure><figcaption>'+label+'</figcaption><a href="'+escapeHtml(mediaUrl(url))+'"><img src="'+escapeHtml(mediaUrl(url))+'" alt="'+label+'"></a></figure>';
     const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原图与换背景预览</title><style>body{font:16px system-ui;margin:16px}img{display:block;max-width:100%;height:auto}figure{margin:12px 0}</style><h1>原图与换背景预览</h1><p>'+escapeHtml(warning)+'</p>'+picture(job.originalUrl,'本次上传原图')+(job.previewUrl?picture(job.previewUrl,'换背景预览'):'<p>目前没有可打开的新预览。</p>');
     return send(req,res,200,'text/html; charset=utf-8',html,{'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});
    }

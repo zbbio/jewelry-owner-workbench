@@ -11,7 +11,6 @@
 .sub{font-size:10px;color:var(--quiet);letter-spacing:.08em}
 .view{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
 .inner{width:min(100%,760px);padding:0 24px;margin:0 auto}
-.welcome{padding:clamp(26px,6vh,68px) 0 19px}
 .dock{width:min(100%,760px);margin:auto;padding:4px 24px max(12px,env(safe-area-inset-bottom));background:var(--paper)}
 .rail{display:flex;overflow-x:auto;overscroll-behavior-x:contain;gap:7px;padding:5px 1px 9px;scrollbar-width:thin;scroll-snap-type:x proximity}
 .pill{border:1px solid var(--line);border-radius:20px;background:var(--card);font-size:12px;gap:6px;white-space:nowrap;padding:7px 11px;scroll-snap-align:start;flex:none}
@@ -31,13 +30,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #3b725f;outline-offset:2p
 .mast{justify-content:flex-start;padding:14px 25px}.identity{display:flex;align-items:center}.sig{background:#398563;width:44px;height:44px;border-radius:12px}
 .sub{font-size:12px;letter-spacing:0;margin-top:2px}.name{font-size:19px}
 .view>.inner{min-height:100%;display:flex;flex-direction:column}
-.welcome{margin:auto 0;padding:24px 0 38px}
-.welcome h1{font-size:clamp(26px,5vw,38px);line-height:1.2;letter-spacing:.01em;margin:0 0 8px;color:#153c30}
-.welcome p{font-size:clamp(17px,4.5vw,23px);color:#173e31;font-weight:680;margin:0 0 22px}
-.suggestions{display:grid;gap:9px;justify-items:start}
-.quick{display:flex;align-items:center;gap:10px;max-width:100%;min-height:43px;text-align:start;padding:8px 15px 8px 10px;border:1px solid #e7eee7;border-radius:24px;background:#fff;box-shadow:0 3px 8px #30523a0a;font-weight:620}
-.badge{display:grid;place-items:center;width:29px;height:29px;border-radius:11px;background:#d7f0e7;color:#276149;flex:none}
-.quick .ic{width:15px;height:15px}
 .dock{background:#f8faf6;padding-top:8px}
 .rail{min-width:0;max-width:100%;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .pill{display:flex;align-items:center;gap:6px;justify-content:center;min-width:101px;min-height:37px;font-size:13px}
@@ -45,14 +37,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #3b725f;outline-offset:2p
 .entry textarea{min-height:38px;line-height:24px;align-self:center}.entry textarea:focus-visible{outline:none}
 .send{display:flex;align-items:center;border:0;width:38px;height:38px;background:#398563}
 #log{margin:14px 0 18px}
-@media(max-width:580px){.mast{padding:12px 15px}.inner,.dock{padding-left:16px;padding-right:16px}.welcome{padding-bottom:25px}.mast .sig{width:39px;height:39px}.name{font-size:17px}}
-@media(max-height:525px){.welcome{margin:0;padding:12px 0}.welcome p{margin-bottom:10px}.dock{padding-top:3px}}
+@media(max-width:580px){.mast{padding:12px 15px}.inner,.dock{padding-left:16px;padding-right:16px}.mast .sig{width:39px;height:39px}.name{font-size:17px}}
+@media(max-height:525px){.dock{padding-top:3px}}
 
 #log{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:12px 0}
 .msg{box-sizing:border-box;max-width:84%;min-width:0;padding:10px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg--owner{align-self:flex-end;background:#c3ebae}
+.msg--owner{align-self:flex-end;background:#95ec69}
 .msg--assistant{background:#fff}
 .msg--status{align-self:center;max-width:100%;padding:4px 8px;color:#465850;text-align:center;font-size:14px}
+.msg--status.msg--album-summary{align-self:flex-start;max-width:84%;padding:10px 14px;background:#fff;text-align:left}
 .tool{color:#687a72;font-size:13px}
 .album-result{display:inline-block;padding:18px 24px;margin:14px 0;background:#175640;color:white;border-radius:14px;font-size:22px;font-weight:700;text-decoration:none;min-height:58px;max-width:100%;box-sizing:border-box}.album-result:focus{outline:3px solid #ad8b43}.video-card{width:min(100%,560px);white-space:normal}.video-card strong{font-size:18px}.video-card p{margin:9px 0}.video-source{color:#38624d;font-weight:650}.video-warning{font-size:13px;color:#875915;background:#fff8e8;padding:9px;border-radius:8px}.video-state{font-size:14px;color:#4b6254}.video-card video{display:block;width:100%;max-height:440px;background:#16251e;border-radius:10px}.video-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.video-links a{color:#175640;min-height:36px;padding:6px 0}</style><style>
 .photo-composer{position:relative;flex:none}
@@ -68,8 +61,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #3b725f;outline-offset:2p
 #message-photo-draft img,.message-photo-links img{display:block;width:58px;height:58px;border-radius:8px;object-fit:contain;background:var(--pale)}
 #message-photo-draft button{min-width:44px;min-height:44px;border:0;border-radius:50%;background:var(--card);font-size:20px}
 #message-photo-status{margin:0 0 5px;font-size:12px;color:var(--dim);line-height:1.4}
-.message-photo-links{margin-top:8px}
-.message-photo-links img{width:72px;height:72px}
+.msg--owner.msg--photo-message{display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding:0;background:transparent}
+.msg--photo-message>.msg--owner{max-width:100%}
+.message-photo-links{justify-content:flex-end;box-sizing:border-box;max-width:100%;padding:8px;background:#fff;border-radius:12px}
+.message-photo-links img{width:72px;height:72px;background:#fff}
 @media(max-width:360px){#message-photo-draft{gap:4px}#message-photo-draft img{width:47px;height:47px}}
 </style></head><body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="gem" viewBox="0 0 24 24"><path d="m3 9 4-5h10l4 5-9 12zM3 9h18M7 4l5 17 5-17"/></symbol>
@@ -80,10 +75,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #3b725f;outline-offset:2p
 <symbol id="camera-glyph" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="arr" viewBox="0 0 24 24"><path d="m5 13 7-7 7 7m-7-7v14"/></symbol></defs></svg>
 <div class="app"><header class="mast"><button type="button" id="session-menu" aria-label="会话" aria-controls="session-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h12"/></svg></button><div class="identity"><span class="sig"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="m15 3 9 10-9 14-9-14zM6 13h18m-14-5 5 19 5-19" stroke="currentColor" stroke-width="1.35"/></svg></span><div><div class="name">珠宝智能体</div><div class="sub">测试店 · 演示资料</div></div></header>
-<nav id="session-sidebar" aria-label="会话" hidden><button type="button" id="catalog-confirmation-open">商品卡待确认</button></nav>
+<nav id="session-sidebar" aria-label="会话" hidden><button type="button" id="conversation-new">新建对话</button>
+<a href="/" id="conversation-legacy">原来的对话</a><section aria-labelledby="conversation-recent-label">
+<h2 id="conversation-recent-label">最近对话</h2><ul id="conversation-recent"></ul></section><button type="button" id="catalog-confirmation-open">商品卡待确认</button></nav>
 <main id="view" class="view"><div class="inner">
-<section class="welcome" id="welcome"><h1>Hi，店主 👋</h1><p>今天想让珠宝智能体帮你做什么？</p>
-<div id="suggestions" class="suggestions" aria-label="推荐指令"></div></section>
 <section id="log" aria-label="对话消息" hidden></section></div></main>
 <footer class="dock">
 <nav id="rail" class="rail" aria-label="常用操作"></nav>
@@ -131,6 +126,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #3b725f;outline-offset:2p
 #catalog-confirmation-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 #catalog-confirmation-dialog::backdrop{background:#15241f99}
 #catalog-confirmation-dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+#session-sidebar a,#session-sidebar button{display:block;min-height:44px;overflow-wrap:anywhere}#session-sidebar ul{list-style:none;padding-left:0}#session-sidebar h2{font-size:1rem}
 #catalog-confirmation-dialog h2{margin:0;font-size:1.25rem}
 #catalog-confirmation-close,#catalog-confirmation-batches{min-height:44px}
 #catalog-confirmation-summary{margin:8px 0 4px}
@@ -150,35 +146,206 @@ button:focus-visible,a:focus-visible{outline:2px solid #3b725f;outline-offset:2p
 #rail .pill{min-width:0;min-height:44px;padding-inline:4px;gap:4px}
 @media(max-width:370px){#rail .pill{flex-direction:column;gap:2px;padding-block:3px}}
 #rail [data-preset="style"][aria-pressed="true"]{background:var(--pale);border-color:var(--green)}
+.reference-video-action{margin:0;padding:8px 16px;min-height:44px;font-size:16px;border:0}
+.reference-player>video{margin-top:8px;max-height:min(52vh,440px)}
+.uploaded-image-preview{display:block;width:fit-content;max-width:100%}
+.uploaded-image-preview>img{display:block;max-width:100%;max-height:280px}
+.album-result[href="/gallery"],.album-result[href^="/gallery?"],.album-summary .album-result[href="/catalog"]{font-size:16px;font-weight:600;line-height:1.5;padding:10px 16px;margin:8px 0;border-radius:10px;min-height:44px}
+.album-summary{font-size:18.6667px}
 </style>
 <script>
 const log=document.querySelector('#log'),q=document.querySelector('#q'),view=document.querySelector('#view');let busy=false;
-function addMessage(kind,label,text,tool){const box=document.createElement('div');box.className='msg msg--'+kind;if(tool){const note=document.createElement('div');note.className='tool';note.textContent=tool;box.append(note);}if(label){const title=document.createElement('b');title.textContent=label+'：';box.append(title);}box.append(document.createTextNode(text));log.append(box);view.scrollTop=view.scrollHeight;return box;}
+let threadArg=new URLSearchParams(location.search).get('conversation');
+// Browser and installed web shell enter the same named dialogue; explicit legacy links still work.
+if(threadArg===null&&location.pathname==='/'&&!location.search){
+ threadArg=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ history.replaceState(null,'','/?conversation='+threadArg);
+}
+const hasThread=threadArg!==null;
+const conversation=threadArg&&/^[a-f0-9]{32}$/u.test(threadArg)?threadArg:null;
+function scopedURL(url){if(!conversation)return url;const u=new URL(url,location.origin);u.searchParams.set('conversation',conversation);return u.pathname+u.search+u.hash;}
+const scopedFetch=(url,options)=>fetch(scopedURL(url),options);
+const conversationAPI='/api/owner-conversations';
+const conversationPath=id=>'/?conversation='+id;
+let conversationReady=!hasThread,photoReady;
+async function leaveConversation(href){
+ if(conversation){location.assign(href);return;}
+ const source=albumFollowup?.sourceAlbumJobId;
+ if(source){
+  await flushFollowupWrite();
+  const displayed=displayedAlbumFollowup();
+  clearAlbumFollowup();
+  try{await postAlbumFollowupLeave(source,displayed);}catch{}
+ }
+ location.assign(href);
+}
+document.querySelector('#session-sidebar').addEventListener('click',event=>{
+ const link=event.target.closest('#conversation-legacy, [data-conversation-id]');
+ if(!link||!conversation||link.dataset.conversationId===conversation||event.button!==0||
+    event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();void leaveConversation(link.href);
+});
+document.querySelector('#conversation-new').onclick=async()=>{
+ await photoReady;
+ const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ void leaveConversation(conversationPath(id));
+};
+if(!hasThread)document.querySelector('#conversation-legacy').setAttribute('aria-current','page');
+async function readRecent(){
+ const list=document.querySelector('#conversation-recent');
+ try{
+  await photoReady;
+  const r=await fetch(conversationAPI,{cache:'no-store'});
+  if(!r.ok||r.redirected)throw Error();
+  const d=await r.json();
+  list.replaceChildren(...d.recent.map(row=>{
+   const li=document.createElement('li'),a=document.createElement('a');
+   a.href=conversationPath(row.id);a.dataset.conversationId=row.id;a.textContent=row.title;
+   if(row.id===conversation)a.setAttribute('aria-current','page');
+   li.append(a);return li;
+  }));
+ }catch{list.textContent='最近对话暂不可用。';}
+}
+// Opening the tab-local invitation is passive; only an explicit affirmative submits.
+const welcomeKey=conversation?'jewelry.welcome.v2:'+conversation:'jewelry.welcome.v2';
+const welcomeText='Hi，你好呀，我是你的助手小珠。需要我帮你整理相册里的照片吗？';
+const welcomeAlbumText='把这批珠宝照片按实物分组，先不要建卡';
+const welcomeDeclined='好的，先不整理照片。';
+let welcomeState=null,welcomeBubble=null,welcomeWrite,videoInquiryWrite;
+try{
+ const saved=sessionStorage.getItem(welcomeKey);
+ if(['pending','declined','closed'].includes(saved))welcomeState=saved;
+}catch{}
+function saveWelcome(state){
+ welcomeState=state;
+ try{sessionStorage.setItem(welcomeKey,state);}catch{}
+}
+function closeWelcome(){
+ if(welcomeState!=='closed')saveWelcome('closed');
+ if(!conversation){welcomeBubble?.remove();welcomeBubble=null;}
+}
+const welcomeWasShown=()=>Boolean(conversation&&welcomeBubble?.isConnected);
+function showWelcome(){
+ if(!conversationReady||log.childElementCount||welcomeState==='closed')return;
+ if(!conversation&&messagePhotos?.hasDraft()){closeWelcome();return;}
+ if(!welcomeState)saveWelcome('pending');
+ log.hidden=false;
+ welcomeBubble=addMessage('assistant','助手',welcomeState==='declined'?welcomeDeclined:welcomeText,null,true);
+ if(conversation&&welcomeState==='pending'){
+  welcomeWrite=scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({welcomePresented:true})})
+   .then(r=>r.ok).catch(()=>false);
+ }
+}
+function handleWelcomeReply(text){
+ const yes=/^(?:可以(?:的)?|好(?:的)?(?:[，,、 ]*开始吧)?|行|开始吧|好啊|可以啊|好呀|没问题)[。！!]?$/u.test(text);
+ const no=/^(?:暂时不用|暂时不需要|先不用|不用了?|不需要|不可以|取消|先取消|(?:可以[，, ]*)?先别整理(?:今天的|相册里的)?(?:照片)?|别整理(?:照片)?|暂时不整理(?:照片)?|先不整理(?:照片)?)[。！!]?$/u.test(text);
+ if(!yes&&!no)return false;
+ if(busy||videoReads)return true;
+ const active=welcomeState==='pending'&&welcomeBubble?.isConnected&&!messagePhotos?.hasDraft();
+ if(active&&yes){
+  const ownerText=q.value;
+  closeWelcome();
+  busy=true;
+  void albumTracker.begin(welcomeAlbumText,{ownerText,fromWelcome:true}).finally(()=>{busy=false});
+  return true;
+ }
+ if(active&&conversation&&no){
+  const ownerText=q.value;
+  closeWelcome();busy=true;log.hidden=false;
+  addMessage('owner','店主',ownerText);q.value='';
+  void postChat(ownerText,undefined,true).then(async res=>{
+   if(!res.ok)throw Error('decline history unavailable');
+   const {reply}=await res.json();
+   addMessage('assistant','助手',reply||welcomeDeclined);
+  }).catch(()=>addMessage('status','','没有收到保存回执。刷新可查看是否已保存，不会启动整理。')).finally(()=>{busy=false});
+  return true;
+ }
+ // An immediately displayed video question goes to normal chat; the server checks its durable authority.
+ if(/^可以[。！!]?$/u.test(text)&&conversation&&(log.lastElementChild?.dataset.catalogVideoAwaitingReply==='true'||
+   log.lastElementChild?.querySelector('[data-catalog-video-action="accept"]')))return false;
+ if(active)saveWelcome('declined');
+ else if(!welcomeState||welcomeState==='pending')closeWelcome();
+ log.hidden=false;
+ addMessage('owner','店主',q.value,null,true);
+ addMessage('assistant','助手',active?welcomeDeclined:'这句没有对应的整理邀请。你可以直接告诉我想做什么。',null,true);
+ q.value='';
+ return true;
+}
+function addMessage(kind,label,text,tool,welcomeLocal=false){if(!welcomeLocal)closeWelcome();const box=document.createElement('div');box.className='msg msg--'+kind;if(tool){const note=document.createElement('div');note.className='tool';note.textContent=tool;box.append(note);}if(label){const title=document.createElement('b');title.textContent=label+'：';box.append(title);}box.append(document.createTextNode(text));log.append(box);view.scrollTop=view.scrollHeight;return box;}
 /* reference-video-ui:start */
 const refTurnPath='/api/message-photos/video-turns', refId=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const referenceCards=new Map();
+const referenceCards=new Map(),referenceAnchors=new WeakMap();
 let referenceTimer, referenceReading=false, referenceRefreshQueued=false;
 function queueReferenceScan(ms=0){
  clearTimeout(referenceTimer);referenceTimer=setTimeout(()=>void scanReferenceTurns(),ms);
+}
+function holdReferencePosition(){
+ const player=log.querySelector('.reference-player:not([hidden])');
+ const top=player?.getBoundingClientRect().top;
+ return ()=>{if(player?.isConnected)view.scrollTop+=player.getBoundingClientRect().top-top;};
+}
+function placeReferenceCard(turn,card){
+ if(!refId.test(turn.messageId||'')||card.querySelector('.reference-player:not([hidden])'))return;
+ const anchor=document.querySelector('[data-photo-message-id="'+turn.messageId+'"]');
+ if(!anchor||referenceAnchors.get(card)===anchor)return;
+ if(card.previousElementSibling!==anchor)anchor.after(card);
+ referenceAnchors.set(card,anchor);
+}
+function showReferencePlayer(turn,card,url){
+ const action=text=>{
+   const b=document.createElement('button');b.type='button';
+   b.className='album-result reference-video-action';b.textContent=text;return b;
+ };
+ const play=action('▶ 播放'),back=action('‹ 返回');
+ back.dataset.referenceBack='';
+ const panel=document.createElement('div');panel.className='reference-player';panel.hidden=true;
+ const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='none';
+ panel.append(back,video);
+ function reveal(){
+   const r=panel.getBoundingClientRect(),bounds=view.getBoundingClientRect();
+   if(r.top<bounds.top)view.scrollTop+=r.top-bounds.top;
+   else if(r.bottom>bounds.bottom)view.scrollTop+=r.bottom-bounds.bottom+1;
+ }
+ video.addEventListener('loadedmetadata',()=>requestAnimationFrame(()=>{if(!panel.hidden)reveal();}));
+ let top=0;
+ play.addEventListener('click',()=>{
+   top=card.getBoundingClientRect().top;
+   play.hidden=true;panel.hidden=false;video.src=url;
+   reveal();back.focus({preventScroll:true});
+   void video.play().catch(()=>{});
+ });
+ back.addEventListener('click',()=>{
+   video.pause();video.removeAttribute('src');video.load();
+   panel.hidden=true;play.hidden=false;
+   placeReferenceCard(turn,card);
+   view.scrollTop+=card.getBoundingClientRect().top-top;
+   play.focus({preventScroll:true});
+ });
+ card.replaceChildren(play,panel);
 }
 function showReferenceTurn(turn,job=turn?.job){
  if(!refId.test(turn?.id||''))return;
  const actual=refId.test(job?.id||'')?job:null;
  let card=referenceCards.get(turn.id);
+ const restorePosition=holdReferencePosition();
  if(!card?.isConnected){
    card=addMessage('assistant','','');card.classList?.add('video-card','reference-video-card');
    card.dataset.referenceTurnId=turn.id;referenceCards.set(turn.id,card);
  }
- if(refId.test(turn.messageId||'')){
-   const anchor=document.querySelector('[data-photo-message-id="'+turn.messageId+'"]');
-   if(anchor&&card.previousElementSibling!==anchor)anchor.after(card);
- }
+ placeReferenceCard(turn,card);
  log.hidden=false;
+ // A ready job owns a stable media element. Retries/late snapshots may not replace it.
+ if(card.dataset.referenceReady||actual&&card.dataset.referenceJobId&&card.dataset.referenceJobId!==actual.id){
+   restorePosition();return;
+ }
+ if(actual)card.dataset.referenceJobId=actual.id;
+ if(actual?.status==='ready'&&actual.mediaUrl==='/style-video/media/'+actual.id){
+   card.dataset.referenceReady=actual.id;
+   showReferencePlayer(turn,card,actual.mediaUrl);restorePosition();return;
+ }
  const title=document.createElement('strong');title.textContent=actual?.name||'风格内容 · 参考视频';
  const desc=document.createElement('p');desc.setAttribute('role','status');
- desc.textContent=actual?.status==='ready'&&actual.mediaUrl==='/style-video/media/'+actual.id?
-   (actual.reused?'复用已有成片，未新生成。':'视频已完成，可打开顾客单片。'):
-   actual?.status==='processing'?'视频任务处理中，尚未完成。':
+ desc.textContent=actual?.status==='processing'?'视频任务处理中，尚未完成。':
    actual?.status==='unknown'?'结果暂不明确，未自动重试。':
    actual?.status==='failed'?'视频任务未完成，未自动重试。':turn.reply||'等待视频工作流回执。';
  const rows=[title,desc];
@@ -186,18 +353,16 @@ function showReferenceTurn(turn,job=turn?.job){
    const caution=document.createElement('p');caution.className='video-warning';
    caution.textContent=actual.warning||'AI合成，非实拍；商品细节以实物为准。';rows.push(caution);
  }
- if(actual?.status==='ready'&&actual.mediaUrl==='/style-video/media/'+actual.id){
-   const link=document.createElement('a');link.className='album-result';link.target='_blank';link.rel='noopener noreferrer';
-   link.href=actual.mediaUrl;link.textContent='打开顾客单片（MP4）';rows.push(link);
- }
  card.replaceChildren(...rows);
+ restorePosition();
 }
 async function scanReferenceTurns(){
+ if(!conversationReady)return;
  if(referenceReading){referenceRefreshQueued=true;return}
  referenceReading=true;
  let again=false;
  async function get(u){
-   const r=await fetch(u,{method:'GET',cache:'no-store',signal:AbortSignal.timeout(7000)});
+   const r=await scopedFetch(u,{method:'GET',cache:'no-store',signal:AbortSignal.timeout(7000)});
    return r.ok&&!r.redirected?r.json():null;
  }
  try{
@@ -226,6 +391,7 @@ function queueImageScan(ms=0){
 }
 function showUploadedImageTurn(turn,job=turn?.job,owner=null){
  if(!refId.test(turn?.id||''))return;
+ const restorePosition=holdReferencePosition();
  if(owner)owner.dataset.imageRequestId=turn.id;
  let anchor=refId.test(turn.messageId||'')?document.querySelector('[data-photo-message-id="'+turn.messageId+'"]'):
    document.querySelector('[data-image-request-id="'+turn.id+'"]');
@@ -239,17 +405,22 @@ function showUploadedImageTurn(turn,job=turn?.job,owner=null){
  if(anchor&&card.previousElementSibling!==anchor)anchor.after(card);
  log.hidden=false;
  const key=JSON.stringify([turn.state,turn.reply,job]);
- if(card.dataset.resultKey===key)return;
+ if(card.dataset.resultKey===key){restorePosition();return;}
  card.dataset.resultKey=key;
- const message=document.createElement('p');message.setAttribute('role','status');
- message.textContent=turn.reply||'等待图片工作流回执。';card.replaceChildren(message);
+ if(uploadedImageReady(job))card.replaceChildren();
+ else{
+   const message=document.createElement('p');message.setAttribute('role','status');
+   message.textContent=turn.reply||'等待图片工作流回执。';card.replaceChildren(message);
+ }
  if(job)showImageJob(job,card,{remember:false,uploaded:true});
+ restorePosition();
 }
 async function scanImageTurns(){
+ if(!conversationReady)return;
  if(imageTurnReading){imageTurnQueued=true;return}
  imageTurnReading=true;let again=false;
  async function get(u){
-   const r=await fetch(u,{method:'GET',cache:'no-store',signal:AbortSignal.timeout(7000)});
+   const r=await scopedFetch(u,{method:'GET',cache:'no-store',signal:AbortSignal.timeout(7000)});
    return r.ok&&!r.redirected?r.json():null;
  }
  try{
@@ -283,8 +454,8 @@ function showVideoCard(job,{remember=true,restoring=false,existing=false}={}){
  if(!['pending','queued','running','ready','failed','planned','awaiting_confirmation'].includes(status))return false;
  if(activeVideoId!==job.id){activeVideoId=job.id;videoEpoch++;clearTimeout(videoTimer);}
  const epoch=videoEpoch;
- if(remember)try{localStorage.setItem(videoStorageKey,JSON.stringify({id:job.id,...(existing?{existing:true}:{})}));}catch{}
- document.querySelector('#welcome').hidden=true;log.hidden=false;
+ if(remember&&!hasThread)try{localStorage.setItem(videoStorageKey,JSON.stringify({id:job.id,...(existing?{existing:true}:{})}));}catch{}
+ log.hidden=false;
  let box=videoCards.get(job.id);
  if(!box?.isConnected){box=addMessage('assistant','','');box.classList.add('video-card');box.dataset.videoJobId=job.id;videoCards.set(job.id,box);}
  box.dataset.videoStatus=status;box.replaceChildren();
@@ -330,7 +501,7 @@ async function pollVideoJob(id,epoch=videoEpoch,existing=false){
 function restoreVideoJob(){
  try{const saved=JSON.parse(localStorage.getItem(videoStorageKey)||'null');if(videoJobIdOk(saved?.id)){const existing=saved.existing===true;showVideoCard({id:saved.id,status:'pending'},{remember:false,restoring:true,existing});clearTimeout(videoTimer);void pollVideoJob(saved.id,videoEpoch,existing);}}catch{}
 }
-restoreVideoJob();
+if(!hasThread)restoreVideoJob();
 /* image-bg-ui: render only the typed result on this message; restoration is GET-only. */
 const imageJobIdOk=id=>typeof id==='string'&&/^img-job-[a-f0-9-]{36}$/.test(id);
 const imageRestoreKey='jewelry.image-background-jobs.v1';
@@ -341,17 +512,28 @@ function imageUrlFor(route,id,kind){
  const qs=new URLSearchParams({id});if(kind){qs.set('kind',kind);qs.set('version','1');}
  return '/image-background/'+route+'?'+qs;
 }
+function uploadedImageReady(job){
+ if(!imageJobIdOk(job?.id)||job.status!=='preview_ready'||job.version!==1)return false;
+ const media='/style-image/media/'+job.id+'/';
+ return job.originalUrl===media+'original'&&job.previewUrl===media+'generated'&&
+   job.thumbnailUrl===media+'thumbnail'&&job.watchUrl==='/style-image/watch/'+job.id;
+}
 function showImageJob(job,answer,{remember=true,uploaded=false}={}){
  if(!imageJobIdOk(job?.id)||!answer)return;
- if(remember)try{localStorage.setItem(imageRestoreKey,JSON.stringify([...new Set([job.id,...imageSavedIds()])].slice(0,10)));}catch{}
+ if(remember&&!hasThread)try{localStorage.setItem(imageRestoreKey,JSON.stringify([...new Set([job.id,...imageSavedIds()])].slice(0,10)));}catch{}
  const box=document.createElement('section');box.className='video-card image-bg-card';box.dataset.imageJobId=job.id;
+ if(uploaded&&uploadedImageReady(job)){
+   const preview=document.createElement('a');preview.className='uploaded-image-preview';preview.href=scopedURL(job.previewUrl);
+   preview.setAttribute('aria-label','打开效果图');
+   const img=document.createElement('img');img.alt='换背景预览';img.loading='lazy';img.src=scopedURL(job.thumbnailUrl);preview.append(img);
+   box.append(preview);answer.append(box);return;
+ }
  const title=document.createElement('p');title.textContent=uploaded?'本次上传图换背景':job.productId||'商品换背景';box.append(title);
  const state=document.createElement('p');state.setAttribute('role','status');
  const media='/style-image/media/'+job.id+'/';
  const watch='/style-image/watch/'+job.id;
  if(uploaded&&(job.originalUrl!==media+'original'||job.watchUrl!==watch))return;
- const ready=job.status==='preview_ready'&&job.version===1&&
-   (!uploaded||(job.previewUrl===media+'generated'&&job.thumbnailUrl===media+'thumbnail'));
+ const ready=!uploaded&&job.status==='preview_ready'&&job.version===1;
  state.textContent=ready?'AI 合成预览，非实拍；珠子和隔片请对照原图核实。':job.providerCode==='ModelNotOpen'?'图片模型未开通，没有新图。':job.status==='failed'?'换背景未完成，没有新图。':'提交结果尚未确认；不会自动重试。';
  if(ready&&Array.isArray(job.warnings)&&job.warnings.includes('SOURCE_ASPECT_RATIO_CHANGED'))state.textContent+=' 生成图与原图宽高比不同，请复核。';
  box.append(state);
@@ -359,12 +541,10 @@ function showImageJob(job,answer,{remember=true,uploaded=false}={}){
    const img=document.createElement('img');img.alt='换背景预览';img.loading='lazy';img.style.maxWidth='100%';img.style.maxHeight='280px';
    img.src=uploaded?job.thumbnailUrl:imageUrlFor('thumbnail',job.id,'generated');box.append(img);
  }
- const link=document.createElement('a');link.className='album-result';link.href=uploaded?watch:imageUrlFor('watch',job.id);
+ const link=document.createElement('a');link.className='album-result';link.href=uploaded?scopedURL(watch):imageUrlFor('watch',job.id);
  link.textContent=ready?'查看原图与换背景对照 →':'查看任务与原图 →';box.append(link);
  if(uploaded){
-   for(const [url,label] of [[job.originalUrl,'打开本次上传原图 →'],...(ready?[[job.previewUrl,'打开效果图 →']]:[])]){
-     const a=document.createElement('a');a.className='album-result';a.href=url;a.textContent=label;box.append(a);
-   }
+   const a=document.createElement('a');a.className='album-result';a.href=scopedURL(job.originalUrl);a.textContent='打开本次上传原图 →';box.append(a);
  }
  if(ready&&!uploaded){
    const all=document.createElement('a');all.className='album-result';all.href='/image-background/collection';
@@ -378,7 +558,124 @@ function isExistingVideoReply(r){
  return r.tool==='video_find_existing'&&receipt?.tool===r.tool&&receipt.status==='completed'&&
   videoJobIdOk(job?.id)&&selected?.id===job.id&&typeof selected.productId==='string'&&selected.productId===job.productId;
 }
-function renderContentReply(r,answer){
+function renderCatalogVideo(data,box){
+ const state=data.catalogVideo;
+ if(!state)return;
+ if(state.state==='invited'&&state.replyOnly===true&&conversation){
+   box.dataset.catalogVideoAwaitingReply='true';
+   if(box.isConnected&&refId.test(state.presentationId||''))
+    videoInquiryWrite=scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+     body:JSON.stringify({videoInquiryPresented:state.presentationId})}).then(r=>r.ok).catch(()=>false);
+   return;
+ }
+ if(state.state==='invited'&&refId.test(state.inviteId)&&conversation){
+   const attach=(label,kind)=>{
+    const b=document.createElement('button');b.type='button';b.className='reference-video-action';
+    b.textContent=label;b.dataset.catalogVideoAction=kind;
+    b.addEventListener('click',async()=>{
+      if(busy)return;busy=true;
+      const controls=[...box.querySelectorAll('[data-catalog-video-action]')];controls.forEach(el=>el.disabled=true);
+      addMessage('owner','店主',label);
+      try{
+       const res=await scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({text:label,catalogVideoReply:{inviteId:state.inviteId}})});
+       const next=await res.json();
+       controls.forEach(el=>el.remove());
+       const answer=addMessage('assistant','助手',next.reply||next.error||'暂未取得受理回执。没有自动重发。');
+       renderCatalogVideo(next,answer);
+      }catch{
+       controls.forEach(el=>el.remove());
+       addMessage('status','','连接中断。请刷新查看本次原消息状态，没有自动重发。');
+      }finally{busy=false;}
+    });
+    box.append(b);
+   };
+   box.append(document.createElement('br'));
+   attach('用本批照片制作两条视频','accept');attach('本批不制作视频','decline');
+   return;
+ }
+ if(['accepted','declined','blocked'].includes(state.state))log.querySelectorAll('[data-catalog-video-action]').forEach(b=>b.remove());
+ if(state.state==='expired'||state.state==='closed')box.append(document.createElement('br'),document.createTextNode('原邀请仅供回看。'));
+ if(state.state!=='accepted'||!Array.isArray(state.jobs)||state.jobs.length!==2)return;
+ const names={processing:'处理中',unknown:'提交状态未明，不会自动重发',failed:'失败，不会补做',ready:'成片可查看（AI合成，细节待核）'};
+ const originalConversation=conversation;
+ const delivery=state.delivery===true&&!!conversation;
+ const current=()=>box.isConnected&&conversation===originalConversation;
+ const summary=Array.from(box.childNodes).find(n=>n.nodeType===Node.TEXT_NODE);
+ const question=delivery?document.createElement('div'):null;
+ const slots=state.jobs.map(j=>({job:j,playable:false,checking:false}));
+ function projectDelivery(){
+  if(!summary)return;
+  if(slots.every(s=>s.job.status==='failed'&&s.job.stage==='reference_prepare')){
+   summary.nodeValue='参考视频暂时读不到，这两条还没开始制作。';if(question)question.hidden=true;return;
+  }
+  if(!delivery)return;
+  const ready=slots.filter(s=>s.playable).length;
+  const working=slots.some(s=>s.job.status==='processing');
+  summary.nodeValue=ready===2?'两条视频都做好了':working?'正在做视频':
+   ready===1?'已有一条视频可以查看，另一条状态见下方。':
+   slots.some(s=>s.checking)?'正在核对视频播放链接。':'本轮视频状态见下方，暂未交付成片。';
+  question.hidden=ready!==2;
+ }
+ state.jobs.forEach((initial,i)=>{
+   if(!refId.test(initial?.id||''))return;
+   const prefix=initial.statusUrl==='/style-video/catalog-preview/status/'+initial.id?'/style-video/catalog-preview/':'/style-video/catalog/';
+   const row=document.createElement('div');row.dataset.catalogVideoJob=initial.id;
+   box.append(row);
+   const slot=slots[i];
+   const valid=j=>j.id===initial.id&&j.statusUrl===prefix+'status/'+initial.id&&j.status==='ready'&&
+    j.mediaUrl===prefix+'media/'+initial.id&&j.sku===initial.sku;
+   function paint(j){
+        const reason=j.code==='VIDEO_PROVIDER_PAYMENT_REQUIRED'?'上游要求付费或核对余额':
+     j.code==='VIDEO_PROVIDER_RATE_OR_QUOTA'?'上游限制请求，请核对配额':null;
+    const sku=/^DEMO\d+$/u.test(j.sku||'')?j.sku.slice(7)+'号 · ':/^[-_A-Za-z0-9]{1,80}$/u.test(j.sku||'')?j.sku+' · ':'';
+    const label=delivery&&j.status==='ready'&&!slot.playable?(slot.checking?'正在核对播放链接':'成片暂时无法播放'):names[j.status]||'状态待查询';
+    row.textContent='第 '+(i+1)+' 条 · '+sku+(j.name||'本批商品')+' · '+label+(reason?'（'+reason+'）':'');
+    if(delivery?slot.playable:j.status==='ready'&&j.mediaUrl===prefix+'media/'+j.id){
+     const a=document.createElement('a');a.href=scopedURL(j.mediaUrl);a.textContent='查看视频';row.append(' ',a);
+    }
+    projectDelivery();
+   }
+   async function update(j){
+    if(!delivery){slot.job=j;paint(j);return;}
+    if(!current())return;
+    slot.job=j;slot.playable=false;slot.checking=valid(j);paint(j);
+    if(!slot.checking)return;
+    let good=false;
+    try{
+     const media=await scopedFetch(j.mediaUrl,{method:'HEAD',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+     good=media.status===200&&media.headers.get('content-type')==='video/mp4'&&Number(media.headers.get('content-length'))>12;
+    }catch{}
+    if(!current()||slot.job!==j)return;
+    slot.playable=good;slot.checking=false;paint(j);
+   }
+   async function read(){
+    if(!row.isConnected||delivery&&!current())return;
+    try{
+     const res=await scopedFetch(prefix+'status/'+initial.id,{cache:'no-store',signal:AbortSignal.timeout(5000)});
+     if(!res.ok)return;
+     const {job}=await res.json();if(job?.id!==initial.id||delivery&&job.sku!==initial.sku)return;
+     await update(job);
+     if(!delivery&&job.status==='processing')setTimeout(read,2400);
+    }catch{}
+    finally{if(delivery&&current()&&slot.job.status==='processing')setTimeout(read,2400);}
+   }
+   update(initial);
+   if(initial.status==='processing')setTimeout(read,1000);
+ });
+ if(question){
+  question.textContent='你看看，哪一条、哪里想改？告诉我，我帮你看看怎么改。';
+  question.dataset.catalogVideoFeedbackPrompt='true';
+  box.append(question);projectDelivery();
+ }
+}
+function applyCatalogFactReadback(data){
+ if(data.catalogReceiptJobId&&data.catalogConfirmation)catalogTracker.refreshCompletion(data.catalogReceiptJobId,data.catalogConfirmation);
+}
+
+function renderContentReply(r,answer,{restoring=false}={}){
+ if(r.catalogVideo)renderCatalogVideo(r,answer);
+ if(!restoring)applyCatalogFactReadback(r);
  if(r.tool==='image_replace_background'&&r.imageJob){showImageJob(r.imageJob,answer);return;}
  if(/^video_/.test(r.tool||'')&&videoJobIdOk(r.videoJob?.id)){
   const existing=isExistingVideoReply(r);
@@ -399,7 +696,7 @@ async function restoreImageJobs(){
 }
 /* /image-bg-ui */
 
-void restoreImageJobs();
+if(!hasThread)void restoreImageJobs();
 
 
 const jobIntent=import('/album-intent.mjs').then(m=>m,()=>null);
@@ -413,7 +710,7 @@ const confirmationUI=(()=>{
  }
  menu.addEventListener('click',()=>{
   if(!sidebar.hidden){closeSidebar();return;}
-  sidebar.hidden=false;menu.setAttribute('aria-expanded','true');entry.focus({preventScroll:true});
+  sidebar.hidden=false;menu.setAttribute('aria-expanded','true');document.querySelector('#conversation-new').focus({preventScroll:true});void readRecent();
  });
  document.addEventListener('click',event=>{
   if(sidebar.hidden||menu.contains(event.target)||sidebar.contains(event.target))return;
@@ -423,9 +720,9 @@ const confirmationUI=(()=>{
   if(!sidebar.hidden&&event.key==='Escape'){event.preventDefault();closeSidebar();}
  });
  const picker=document.querySelector('#catalog-confirmation-batches'),summary=document.querySelector('#catalog-confirmation-summary'), list=document.querySelector('#catalog-confirmation-list');
- const api='/api/catalog-confirmations',seenKey='jewelry.catalog-notified.v1';
+ const api='/api/catalog-confirmations',seenKey='jewelry.catalog-notified.v1'+(conversation?':'+conversation:'');
  const keyOk=k=>typeof k==='string'&&/^[0-9a-f]{64}$/u.test(k);
- const jobsKey='jewelry.catalog-confirmation-jobs.v1',maxJobIds=32;
+ const jobsKey='jewelry.catalog-confirmation-jobs.v1'+(conversation?':'+conversation:''),maxJobIds=32;
  let heldJobs=[];
  function storedJobs(){
   try{const ids=JSON.parse(localStorage.getItem(jobsKey)||'[]');return Array.isArray(ids)?ids.filter(keyOk).slice(0,maxJobIds):[];}
@@ -441,7 +738,7 @@ const confirmationUI=(()=>{
   return ids.length?{'X-Catalog-Job-Ids':ids.join(',')}:{};
  }
  // Migrate the last known job even when its old receipt is already older than 24 hours.
- try{const prior=JSON.parse(localStorage.getItem('jewelry.catalog-job.v1')||'null');if(prior?.id)rememberJob(prior.id);}catch{}
+ if(!hasThread)try{const prior=JSON.parse(localStorage.getItem('jewelry.catalog-job.v1')||'null');if(prior?.id)rememberJob(prior.id);}catch{}
  let batches=[],sequence=0,retry=0;
  function seen(){
   try{return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(seenKey)||'{}')).filter(([k,t])=>keyOk(k)&&Date.now()-t<86400000));}
@@ -450,7 +747,7 @@ const confirmationUI=(()=>{
  function acknowledge(batch){
   if(!batch||batch.notified||batch.state!=='ready'||batch.itemCount<1)return;
   try{localStorage.setItem(seenKey,JSON.stringify({...seen(),[batch.key]:Date.now()}));}catch{}
-  fetch(api+'/'+batch.key+'/seen',{method:'POST',keepalive:true,headers:jobHeaders()}).then(r=>{if(r.status===204)batch.notified=true;}).catch(()=>{});
+  scopedFetch(api+'/'+batch.key+'/seen',{method:'POST',keepalive:true,headers:jobHeaders()}).then(r=>{if(r.status===204)batch.notified=true;}).catch(()=>{});
  }
  function paint(batch,message){
   list.replaceChildren();
@@ -499,7 +796,7 @@ const confirmationUI=(()=>{
   const run=++sequence, controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),8000), signal=controller.signal;
   try{
-   const response=await fetch(api,{cache:'no-store',signal,headers:jobHeaders()});
+   const response=await scopedFetch(api,{cache:'no-store',signal,headers:jobHeaders()});
    if(!response.ok||response.redirected)throw Error('confirmation list unavailable');
    const {batches:current}=await response.json();
    if(!Array.isArray(current))throw Error('invalid confirmation list');
@@ -508,7 +805,7 @@ const confirmationUI=(()=>{
 if(dialog.open){
     const active=batches.find(x=>x.key===picker.value)||batches[0];
     select(active);acknowledge(active);
-   }else if(!manual)autoOpen(completedBatch?batches.filter(b=>b.batchId===completedBatch).slice(0,1):batches,run);
+   }else if(!manual&&(!hasThread||completedBatch))autoOpen(completedBatch?batches.filter(b=>b.batchId===completedBatch).slice(0,1):batches,run);
   }catch{
    if(run!==sequence)return;
    if(dialog.open){batches=[];picker.replaceChildren();picker.hidden=true;paint(null,'暂时无法查看清单，请稍后重新打开。');}
@@ -525,72 +822,273 @@ if(dialog.open){
  window.addEventListener('online',()=>void refresh());
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
  document.addEventListener('close',e=>{if(e.target!==dialog)void refresh();},true);
- void refresh();
- return {refresh,rememberJob};
+ if(!hasThread)void refresh();
+ return {refresh,rememberJob,jobHeaders};
 })();
+let albumFollowup=null,followupWrite,legacyFollowupsReady;
+const supersededFollowups=new Set(),followupBubbles=new Map();
+function rememberFollowupBubble(shown){
+ if(!shown?.text)return null;
+ const source=shown.sourceAlbumJobId;
+ if(!followupBubbles.has(source))followupBubbles.set(source,addMessage('assistant','助手',shown.text));
+ return followupBubbles.get(source);
+}
+function clearAlbumFollowup(){
+ const source=albumFollowup?.sourceAlbumJobId||albumTracker.lastId();
+ if(source)supersededFollowups.add(source);
+ albumFollowup=null;
+}
+function displayedAlbumFollowup(){
+ const ref=albumFollowup;
+ if(ref?.state==='ask'&&followupBubbles.get(ref.sourceAlbumJobId)?.isConnected){
+  const {sourceAlbumJobId,batchId,revision}=ref;
+  return {sourceAlbumJobId,batchId,revision};
+ }
+}
+function postAlbumFollowupLeave(source,displayed){
+ return scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({albumFollowupLeave:source,albumFollowupDisplayed:displayed}),keepalive:true,signal:AbortSignal.timeout(5000)});
+}
+function paintAlbumFollowup(ref){
+ if(!ref){albumFollowup=null;return;}
+ if(supersededFollowups.has(ref.sourceAlbumJobId))return;
+ albumFollowup=ref;
+ if(ref.state!=='ask'||!ref.text||followupBubbles.has(ref.sourceAlbumJobId))return;
+ rememberFollowupBubble(ref);
+ followupWrite=saveShownFollowup(ref);
+}
+function saveShownFollowup({sourceAlbumJobId,batchId,revision}){
+ return scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({albumFollowupShown:{sourceAlbumJobId,batchId,revision}}),keepalive:true,signal:AbortSignal.timeout(5000)})
+  .then(r=>r.ok).catch(()=>false);
+}
+async function flushFollowupWrite(){
+ if(followupWrite&&(await followupWrite)===false&&albumFollowup?.state==='ask'){
+  followupWrite=saveShownFollowup(albumFollowup);await followupWrite;
+ }
+}
+async function handleAlbumFollowup(text){
+ if(!albumFollowup||busy||videoReads)return false;
+ const intent=await jobIntent;
+ const ref=albumFollowup,action=intent?.albumFollowupAction?.(text);
+ if(!ref||!action||busy||videoReads)return false;
+ if(ref.state==='pending'&&action==='accept'){
+  addMessage('owner','店主',text);q.value='';
+  addMessage('assistant','助手','请先确认上面的字段，或说「先跳过这些」。还没有处理商品卡。');
+  return true;
+ }
+ if(action==='skip'?ref.state!=='pending':ref.state!=='ask')return false;
+ busy=true;
+ addMessage('owner','店主',text);q.value='';
+ try{
+  const res=await scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({text,albumFollowup:{sourceAlbumJobId:ref.sourceAlbumJobId,batchId:ref.batchId,revision:ref.revision},
+    albumFollowupDisplayed:displayedAlbumFollowup()})});
+  const data=await res.json();
+  if(res.status===202&&jobIdOk(data.job?.id)){
+   clearAlbumFollowup();catalogTracker.attach(text,data.job);return true;
+  }
+  addMessage('assistant','助手',stripReplyLinks(data.reply||data.error||'没有取得本批商品卡回执。'));
+  if(action==='skip'&&res.ok)await albumTracker.refreshReview();
+  else if(res.ok||data.code==='album_followup_stale')clearAlbumFollowup();
+ }catch{addMessage('status','','连接中断，可以刷新查看本批回执；不会自动重发。');}
+ finally{busy=false;}
+ return true;
+}
+let displayedCatalogPending=null, catalogPendingWrite=Promise.resolve();
+function presentCatalogPending(r){
+ if(!conversation||!jobIdOk(r.id)||r.catalogConfirmation?.state!=='ready'||!(r.catalogConfirmation.itemCount>0)||
+    displayedCatalogPending?.id===r.id)return;
+ const target={id:r.id};displayedCatalogPending=target;
+ catalogPendingWrite=scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({catalogPendingPresented:r.id}),signal:AbortSignal.timeout(7000)}).then(res=>res.ok).catch(()=>false)
+  .then(ok=>{if(!ok&&displayedCatalogPending===target)displayedCatalogPending=null;});
+}
+function catalogConfirmationText(summary){
+ const {state,productCount,itemCount,fields}=summary||{};
+ if(state!=='ready'||!Number.isSafeInteger(productCount)||!Number.isSafeInteger(itemCount)||
+    productCount<0||itemCount<productCount||(productCount===0)!==(itemCount===0))return ' 本次待确认清单暂未取得。';
+ if(!itemCount)return ' 本批没有待核实项。';
+ const labels=[['size','尺寸'],['certificate','证书'],['price','价格'],['classification','品类或类型']];
+ const types=labels.filter(([field])=>Number.isSafeInteger(fields?.[field])&&fields[field]>0&&fields[field]<=productCount);
+ const allKnown=types.reduce((n,[field])=>n+fields[field],0)===itemCount;
+ return ' 还有 '+productCount+' 件商品需要核实'+(allKnown?types.map(([,label])=>label).join('、'):'')+'，共 '+itemCount+
+  ' 项。你有空时，可以从左上角菜单打开「商品卡待确认」。';
+}
 function useJobTracker(kind,fromAlbum){
  const isAlbum=kind==='album', verb=isAlbum?'整理相册':'同步商品卡',taskName=isAlbum?'整理':'商品卡同步';
  const key='jewelry.'+kind+'-job.v1',statusUrl='/api/'+kind+'-jobs/',idField=kind+'JobId';
- let record=null,bubble=null,timer=0,polling=false,wait=2200;
+ let record=null,bubble=null,timer=0,polling=false,wait=2200,review=null;
  const running=r=>r&&['submitting','accepted','running'].includes(r.status);
- try{
+ if(!hasThread)try{
   const r=JSON.parse(localStorage.getItem(key)||'null');
+  if(r&&!isAlbum){delete r.catalogConfirmation;delete r.confirmationRead;}
   if(r&&jobIdOk(r.id)&&typeof r.text==='string'&&Number.isFinite(r.at)&&Date.now()-r.at<86400000)record=r;
  }catch{}
  function remember(r){
+  if(record!==r)review=null;
   record=r;
   if(!isAlbum)confirmationUI.rememberJob(r.id);
-  try{localStorage.setItem(key,JSON.stringify(r));}catch{}
+  if(!hasThread)try{
+   if(isAlbum)localStorage.setItem(key,JSON.stringify(r));
+   else{
+    const {catalogConfirmation,confirmationRead,...receipt}=r;
+    localStorage.setItem(key,JSON.stringify(receipt));
+   }
+  }catch{}
  }
- function note(text,link=false){
-  document.querySelector('#welcome').hidden=true;log.hidden=false;
+ function note(text,link=false,summary=false,aligned=summary){
+  log.hidden=false;
   if(!bubble?.isConnected){bubble=addMessage('status','',text);bubble.setAttribute('role','status');}
   else bubble.textContent=text;
+  bubble.classList.toggle('album-summary',summary);
+  bubble.classList.toggle('msg--album-summary',aligned);
   if(link){
    const a=document.createElement('a');a.className='album-result';a.href=isAlbum?'/gallery':'/catalog';a.textContent=(isAlbum?'查看分类相册':'查看商品卡')+' →';
    bubble.append(document.createElement('br'),a);
   }
  }
+ function albumLink(text,url){
+  const a=document.createElement('a');a.className='album-result';a.href=url;a.textContent=text+' →';
+  bubble.append(document.createElement('br'),a);
+ }
+ function paintReview(r,summary,followup){
+  if(record!==r)return;
+  const lead=Number.isInteger(r.total)?'整理完成，共 '+r.total+' 张照片。':'整理完成。';
+  review=null;
+  if(!summary?.available||summary.batchId!==r.batchId||!(/^[a-f0-9]{32}$/u).test(summary.batchId||'')||
+     summary.total!==r.total||!Array.isArray(summary.categories)||!Array.isArray(summary.pending)){
+   paintAlbumFollowup(null);note(lead+' 未取得本批分类明细，没有借用最新批次。',false,false,true);return;
+  }
+  review={r,summary};
+  const parts=summary.categories.map(c=>c.label+' '+c.count+' 张');
+  if(summary.uncategorized)parts.push('未归类 '+summary.uncategorized+' 张');
+  let text=lead+(parts.length?' '+parts.join('、')+'。':'');
+  if(summary.pendingCount){
+   text+=' 待确认 '+summary.pendingCount+' 张'+(summary.materialPending?'，其中 '+summary.materialPending+' 张缺材质资料':'')+'。';
+   const first=summary.pending[0], needed=first?.fields?.[0];
+   if(first&&needed){
+    if(first.blurred)text+=' 第'+first.number+'张的原识别记录显示看不清，请先看原图或补拍。';
+    else text+=' 第'+first.number+'张还缺'+needed.label+'。';
+    if(summary.canEdit)text+=' 确认后请回复「第'+first.number+'张的'+needed.label+'是…」，我帮你归进去。';
+   }
+   if(!summary.canEdit)text+=' 这条旧任务只可查看，未绑定更正权限。';
+  }
+  note(text,false,true);
+  const root='/gallery?batch='+encodeURIComponent(summary.batchId);
+  if(!summary.pendingCount)albumLink('查看本批分类',root);
+  if(summary.pendingCount)albumLink('查看待确认照片',root+'&review=1#photo-'+encodeURIComponent(summary.pending[0].photoId));
+  paintAlbumFollowup(followup);
+
+ }
+ async function readReview(r){
+  try{
+   const response=await shortFetch(statusUrl+r.id+'/review',{cache:'no-store'});
+   if(!response.ok||response.redirected)throw Error('review unavailable');
+   const {summary,followup}=await response.json();
+   await legacyFollowupsReady;
+   paintReview(r,summary,followup);
+  }catch{paintReview(r,null);}
+ }
+ function handleReviewReply(text){
+  if(!isAlbum)return false;
+  const line=text.normalize('NFKC').trim();
+  const possible=/^(?:我确认[:：]?\s*)?(?:(?:第\s*\d{1,5}\s*张|这张|那张)(?:照片)?(?:的)?\s*(?:品类|细类|款式|材质)?|品类|细类|款式|材质)\s*(?:确认是|是|为|归到|属于|改成|[:：])/u;
+  if(/[?？]|什么|什麼|啥|是否|是不是|哪(?:种|个|类|款|样)|多少|(?:吗|呢|嘛|么)[。！!]?$/u.test(line.split(/[。；;，,\r\n]|顺便|同时|另外|并且|以及|另问/u,1)[0])||!possible.test(line))return false;
+  if(busy||videoReads)return true;
+  const tell=msg=>{log.hidden=false;addMessage('assistant','助手',msg);};
+  const m=/^(?:我确认[:：]?\s*)?第\s*(\d{1,5})\s*张(?:照片)?(?:的)?\s*(品类|细类|款式|材质)\s*(?:确认是|是|为|归到|属于|改成|[:：])\s*([^。！？?；;，,、\r\n]+)[。！!]?$/u.exec(line);
+  const value=m?.[3]?.replace(/[!！]$/u,'').trim();
+  const current=review;
+  addMessage('owner','店主',q.value);q.value='';
+  if(!m||!value||/顺便|同时|另外|并且|以及|另问|帮我|问价|报价|多少钱|售价|价格|建卡|生成|视频|应该|可能|不确定|不是|(?:品类|细类|款式|材质)\s*(?:确认是|是|为|归到|改成|[:：])/u.test(value)){
+   tell('请先确认同一张照片的一个字段，不要混在其他指令里。');return true;
+  }
+  if(!current||current.r!==record||!current.summary.canEdit){
+   tell('当前没有可更正的已验批次。请先查看同一任务的本批待确认照片。');return true;
+  }
+  const row=current.summary.pending.find(x=>x.number===Number(m[1]));
+  const label=m[2]==='款式'?'细类':m[2];
+  const field=label?row?.fields.find(x=>x.label===label):row?.fields.length===1?row.fields[0]:null;
+  if(!field){tell('请按本批列表标明第几张和一个仍待确认的字段。');return true;}
+  const r=current.r;
+  busy=true;
+  void (async()=>{
+   try{
+    const response=await shortFetch(statusUrl+r.id+'/review',{method:'POST',headers:{'content-type':'application/json'},
+     body:JSON.stringify({batchId:current.summary.batchId,photoId:row.photoId,field:field.id,value})});
+    if(record!==r)return;
+    if(response.redirected)throw Error('session changed');
+    const data=await response.json();
+    if(!response.ok){tell(data.error||'这次未获得更正回执，请核对后重试。');return;}
+    if(!data.result||!data.summary?.available||data.summary.batchId!==r.batchId)throw Error('invalid review receipt');
+    tell((data.result.changed?'已按店主确认更新第'+data.result.number+'张的'+data.result.label+'。':'这一项此前已确认，本次没有重复写入。')+
+      (data.summary.pendingCount?' 本批还有 '+data.summary.pendingCount+' 张待确认。':' 本批没有待确认照片。'));
+    paintReview(r,data.summary,data.followup);
+   }catch{if(record===r)tell('没有取得更正回执；请刷新本批结果后核对。');}
+   finally{busy=false;}
+  })();
+  return true;
+ }
  function reflect(r){
   if(r.status==='completed'){
    const n=Number.isInteger(r.total)?r.total:null;
-   return note(isAlbum?(n===null?'整理完成。':'整理完成，共 '+n+' 张照片。'):(n===null?'商品卡同步完成。':'已为 '+n+' 张商品卡同步分类。'),true);
+   if(isAlbum){
+    review=null;
+    note((n===null?'整理完成。':'整理完成，共 '+n+' 张照片。')+' 正在核对本批分类明细。');
+    void readReview(r);return;
+   }
+   note((n===null?'商品卡同步完成。':'已更新 '+n+' 张已有商品卡草稿，没有新建商品卡。')+catalogConfirmationText(r.catalogConfirmation),true,true);
+   presentCatalogPending(r);return;
   }
   if(r.status==='failed'){
    const messages={
     interrupted:'这次'+taskName+'中断了，没有自动重跑。请先查看现有结果。',
     needs_clarification:isAlbum?'这次没有开始整理，请说清楚要整理哪批照片。':'这次没有同步，请明确要把哪批相册分类同步到商品卡。',
     album_busy:'云端有整理或建卡任务正在运行，请稍后再试。',
+    catalog_unmapped:'本批照片与已有商品卡的绑定不完整或有冲突。本次没有新建或更新商品卡。',
     catalog_busy:'云端有批量任务正在运行，请稍后再试。',
     album_not_ready:'相册的新批次还没准备好，这次没有动商品卡。请等相册整理完成后再试。',
     expired:'暂时查不到这次任务；请先查看已有结果，再决定是否重试。',
     request_rejected:'这次'+taskName+'未被受理。请检查连接或登录后再试。'
    };
    return note(messages[r.code]||(isAlbum?'本次相册未发布，上一批仍可查看。':'本次没有更新商品卡，原有商品卡仍可查看。'),
-    !['album_busy','catalog_busy','album_not_ready','request_rejected','needs_clarification'].includes(r.code));
+    r.fromWelcome!==true&&!['album_busy','catalog_busy','album_not_ready','request_rejected','needs_clarification'].includes(r.code));
   }
-  note(r.status==='submitting'?'正在提交'+taskName+'任务…':'正在'+verb+'，离开后可回来继续查看。');
+  note(r.status==='submitting'?(r.fromWelcome===true?'正在等待相册任务受理…':'正在提交'+taskName+'任务…'):'正在'+verb+'，离开后可回来继续查看。');
  }
- function apply(r,j){
+ function apply(r,j,restoring=false){
   if(record!==r||!j||j.id!==r.id||!['accepted','running','completed','failed'].includes(j.status))throw Error('invalid job receipt');
   Object.assign(r,{status:j.status,admitted:true,code:j.code,total:j.total,batchId:j.batchId});
+  if(!isAlbum)r.catalogConfirmation=j.catalogConfirmation;
   remember(r);reflect(r);wait=2200;if(running(r))schedule(wait);
-  if(!isAlbum&&j.status==='completed')void confirmationUI.refresh(false,j.batchId);
+  if(!isAlbum&&!restoring&&!r.restored&&j.status==='completed')void confirmationUI.refresh(false,j.batchId);
  }
  function schedule(ms){clearTimeout(timer);if(running(record))timer=setTimeout(poll,ms);}
  async function shortFetch(url,init={}){
   const controller=new AbortController(),d=setTimeout(()=>controller.abort(),8000);
-  try{return await fetch(url,{...init,signal:controller.signal});}finally{clearTimeout(d);}
+  try{return await scopedFetch(url,{...init,signal:controller.signal});}finally{clearTimeout(d);}
  }
  function rejected(r,code){
   if(record!==r)return;
   Object.assign(r,{status:'failed',code});remember(r);reflect(r);
  }
+ function readCatalogCompletion(r){
+  if(isAlbum||r.status!=='completed'||r.catalogConfirmation!==undefined||r.confirmationRead)return;
+  r.confirmationRead=true;
+  // A completed replay or legacy local receipt may be missing the read-only projection.
+  void shortFetch(statusUrl+r.id,{cache:'no-store',headers:confirmationUI.jobHeaders()}).then(async response=>{
+   if(!response.ok||response.redirected)return;
+   const {job}=await response.json();
+   if(record!==r||job?.status!=='completed'||job.id!==r.id||job.batchId!==r.batchId)return;
+   r.catalogConfirmation=job.catalogConfirmation;reflect(r);
+  }).catch(()=>{});
+ }
  async function post(r){
   try{
-   const res=await shortFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:r.text,[idField]:r.id,...(r.sourceAlbumJobId?{sourceAlbumJobId:r.sourceAlbumJobId}:{})})});
+   const res=await shortFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:r.text,[idField]:r.id,albumFollowupDisplayed:r.albumFollowupDisplayed,...(r.sourceAlbumJobId?{sourceAlbumJobId:r.sourceAlbumJobId}:{}),...(conversation&&r.fromWelcome?{ownerText:r.ownerText}:{}),...(welcomeWasShown()?{welcomeShown:true}:{})})});
    if(record!==r)return;
-   if(res.status===202){apply(r,(await res.json()).job);return;}
+   if(res.status===202){apply(r,(await res.json()).job);readCatalogCompletion(r);return;}
    if(res.status>=500)throw Error('status unknown');
    const data=await res.json().catch(()=>({}));
    rejected(r,['album_busy','catalog_busy','album_not_ready'].includes(data.code)?data.code:'request_rejected');
@@ -601,9 +1099,13 @@ function useJobTracker(kind,fromAlbum){
   if(polling||!running(r))return;
   polling=true;
   try{
-   const res=await shortFetch(statusUrl+r.id,{cache:'no-store'});
+   const res=await shortFetch(statusUrl+r.id,{cache:'no-store',...(isAlbum?{}:{headers:confirmationUI.jobHeaders()})});
    if(record!==r)return;
-   if(res.status===404&&!r.admitted&&(r.replayCount||0)<3&&Date.now()-r.at<120000){
+   if(res.status===404&&!r.admitted&&(r.fromWelcome===true||hasThread)&&Date.now()-r.at<120000){
+    note('暂未查到相册任务回执，继续查询；不会重新提交。');
+    schedule(wait);wait=Math.min(12000,wait*2);return;
+   }
+   if(res.status===404&&!r.admitted&&!hasThread&&r.fromWelcome!==true&&(r.replayCount||0)<3&&Date.now()-r.at<120000){
     r.replayCount=(r.replayCount||0)+1;remember(r);await post(r);return;
    }
    if(res.status===404){rejected(r,'expired');return;}
@@ -613,24 +1115,24 @@ function useJobTracker(kind,fromAlbum){
    if(record===r){note('连接暂时中断，恢复后继续查看同一任务。');wait=Math.min(12000,wait*2);schedule(wait);}
   }finally{polling=false;}
  }
- async function begin(text){
+ async function begin(text,{ownerText=text,fromWelcome=false,albumFollowupDisplayed}={}){
   if(running(record)){reflect(record);schedule(0);return;}
   const id=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
-  const r={id,text,status:'submitting',at:Date.now()};
-  const source=!isAlbum&&/(刚才|这批|本批|本次|这次)/u.test(text)&&!/(最新已完成|上一批已完成)/u.test(text)&&fromAlbum?.();
+  const r={id,text,status:'submitting',at:Date.now(),albumFollowupDisplayed,...(fromWelcome?{fromWelcome:true,ownerText}:{})};
+  const source=!isAlbum&&/(刚才|这批|本批|本次|这次|^先(?:建|做|完善))/u.test(text)&&!/(最新已完成|上一批已完成)/u.test(text)&&fromAlbum?.();
   if(jobIdOk(source))r.sourceAlbumJobId=source;
-  document.querySelector('#welcome').hidden=true;log.hidden=false;
-  addMessage('owner','店主',text);q.value='';bubble=null;
+  log.hidden=false;
+  addMessage('owner','店主',ownerText);q.value='';bubble=null;
   remember(r);reflect(r);await post(r);
  }
- function attach(text,j){
-  const r={id:j.id,text,status:'accepted',at:Date.now()};
-  bubble=null;remember(r);apply(r,j);
+ function attach(text,j,restoring=false,fromWelcome=false){
+  const r={id:j.id,text,status:'accepted',at:Date.now(),fromWelcome,restored:restoring};
+  bubble=null;remember(r);apply(r,j,restoring);if(!restoring)readCatalogCompletion(r);
  }
- if(record){reflect(record);if(running(record))schedule(0);}
+ if(record){reflect(record);if(running(record))schedule(0);else readCatalogCompletion(record);}
  window.addEventListener('online',()=>schedule(0));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(0);});
- return {begin,attach,lastId:()=>record?.id};
+ return {begin,attach,handleReviewReply,refreshCompletion:(id,summary)=>{if(!isAlbum&&record?.id===id&&record.status==='completed'){record.catalogConfirmation=summary;reflect(record);}},bubbleFor:id=>record?.id===id?bubble:null,refreshReview:()=>record?.status==='completed'?readReview(record):null,lastId:()=>record?.id};
 }
 const albumTracker=useJobTracker('album');
 const catalogTracker=useJobTracker('catalog',albumTracker.lastId);
@@ -639,14 +1141,25 @@ const catalogTracker=useJobTracker('catalog',albumTracker.lastId);
 // This narrow grammar only admits overlap in the UI. The server/SDK still chooses
 // the tool from the original text; ambiguous or combined commands keep the old lock.
 function oldVideoProduct(text){
- const match=/^(?:请|帮我|请帮我|给我)?\s*(?:查看|查找|看看|查|看|播放|找)\s*(?:BCMLDIY)?([0-9]{3}[A-Z]?)\s*(?:号)?\s*(?:的)?\s*(?:旧|已有|已保存|(?:之前|以前)(?:做|制作|生成|保存)?的)(?:视频|短片|成片|作品)[。！!]?$/iu.exec(text.trim());
- return match?'BCMLDIY'+match[1].toUpperCase():null;
+ const match=/^(?:请|帮我|请帮我|给我)?\s*(?:查看|查找|看看|查|看|播放|找)\s*(?:DEMO)?([0-9]{3}[A-Z]?)\s*(?:号)?\s*(?:的)?\s*(?:旧|已有|已保存|(?:之前|以前)(?:做|制作|生成|保存)?的)(?:视频|短片|成片|作品)[。！!]?$/iu.exec(text.trim());
+ return match?'DEMO'+match[1].toUpperCase():null;
 }
 const chatSend=document.querySelector('#send');
 q.addEventListener('input',()=>{if(videoReads)chatSend.disabled=!oldVideoProduct(q.value);});
 const stripReplyLinks=reply=>reply.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g,'');
-const postChat=(text,signal)=>fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text}),signal});
-async function readOldVideo(text,productId){
+const postChat=async(text,signal,declined=false,albumFollowupDisplayed)=>{
+ await catalogPendingWrite;
+ const target=displayedCatalogPending;
+ const res=await scopedFetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({text,albumFollowupDisplayed,...(target?{catalogPendingReplyTo:target.id}:{}),
+   ...(welcomeWasShown()?{welcomeShown:true}:{}),...(declined?{welcomeDeclined:true}:{})}),signal});
+ if(target&&displayedCatalogPending===target&&res.status<500){
+  const data=await res.clone().json().catch(()=>null);
+  if(data?.catalogPendingOpen!==true)displayedCatalogPending=null;
+ }
+ return res;
+};
+async function readOldVideo(text,productId,albumFollowupDisplayed){
  videoReads++;
  const epoch=++videoEpoch;
  activeVideoId=null;clearTimeout(videoTimer);
@@ -654,15 +1167,15 @@ async function readOldVideo(text,productId){
  // Prior text replies stay next to their own requests.
  for(const card of videoCards.values()){card.querySelector('video')?.pause();card.remove();}
  videoCards.clear();
- try{localStorage.removeItem(videoStorageKey);}catch{}
- document.querySelector('#welcome').hidden=true;log.hidden=false;
- document.querySelectorAll('button:not(#anran-return):not(#catalog-confirmation-open):not(#catalog-confirmation-close)').forEach(b=>b.disabled=true);
+ if(!hasThread)try{localStorage.removeItem(videoStorageKey);}catch{}
+ log.hidden=false;
+ document.querySelectorAll('button:not(#session-menu):not(#conversation-new):not(#anran-return):not(#catalog-confirmation-open):not(#catalog-confirmation-close)').forEach(b=>b.disabled=true);
  addMessage('owner','店主',text);q.value='';
  const slot=addMessage('status','','正在查找 '+productId+' 的已有短片…');
  slot.setAttribute('role','status');
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),90000);
  try{
-  const res=await postChat(text,controller.signal), r=await res.json();
+  const res=await postChat(text,controller.signal,false,albumFollowupDisplayed), r=await res.json();
   const wrongCard=r.videoJob&&(!isExistingVideoReply(r)||r.videoJob.productId!==productId);
   const reply=wrongCard?'返回的作品与所查货号不符，未打开作品。':r.reply||r.error||'本次未查到可用的旧片回执。';
   slot.textContent=productId+' · '+stripReplyLinks(reply);
@@ -674,47 +1187,172 @@ async function readOldVideo(text,productId){
   if(--videoReads===0)document.querySelectorAll('button').forEach(b=>b.disabled=false);
  }
 }
-async function run(text){if(!text||busy)return;const videoProduct=oldVideoProduct(text);if(videoProduct)return readOldVideo(text,videoProduct);if(videoReads)return;busy=true;const intent=await jobIntent;const tracker=intent?.isAlbumIntent?.(text)?albumTracker:intent?.isCatalogIntent?.(text)?catalogTracker:null;if(tracker){try{await tracker.begin(text);}finally{busy=false;}return;}document.querySelector('#welcome').hidden=true;document.querySelector('#log').hidden=false;document.querySelectorAll('button:not(#anran-return):not(#catalog-confirmation-open):not(#catalog-confirmation-close)').forEach(b=>b.disabled=true);const owner=addMessage('owner','店主',text);q.value='';const pending=addMessage('status','','正在处理，请稍候；相册或商品卡批量任务需要几分钟。');pending.setAttribute('role','status');
-try{const res=await postChat(text);const r=await res.json();if(refId.test(r.styleImageTurn?.id||'')){pending.remove();showUploadedImageTurn(r.styleImageTurn,r.styleImageTurn.job,owner);queueImageScan();return;}if(refId.test(r.styleVideoTurn?.id||'')){pending.remove();showReferenceTurn(r.styleVideoTurn);queueReferenceScan();return;}if(res.status===202&&jobIdOk(r.job?.id)){pending.remove();(r.job.kind==='catalog'||intent?.isCatalogIntent?.(text)||/分类结果.*商品卡/u.test(text)?catalogTracker:albumTracker).attach(text,r.job);return;}const failed=Boolean(r.error&&!r.reply);const answer=addMessage(failed?'status':'assistant',failed?'':'助手',stripReplyLinks(r.reply||r.error||'本次暂未完成'),null);if(failed)answer.setAttribute('role','status');if(r.tool==='image_replace_background'){pending.replaceWith(answer);}else{pending.remove();}renderContentReply(r,answer);if(r.receipt?.status==='completed'){const target=r.tool==='album_classify_batch'?['/gallery','查看分好的照片 →']:r.tool==='catalog_create_or_read_card'&&r.receipt.result?.classificationMode==='deepseek_vision'?['/catalog','查看商品卡 →']:null;if(target){const a=document.createElement('a');a.className='album-result';a.href=target[0];a.target='_blank';a.rel='noopener';a.textContent=target[1];answer.append(document.createElement('br'),a);}}}
+async function run(text,albumFollowupDisplayed){if(!text||busy)return;const videoProduct=oldVideoProduct(text);if(videoProduct)return readOldVideo(text,videoProduct,albumFollowupDisplayed);if(videoReads)return;busy=true;const intent=await jobIntent;const tracker=intent?.isAlbumIntent?.(text)?albumTracker:intent?.isCatalogIntent?.(text)?catalogTracker:null;if(tracker){try{await tracker.begin(text,{albumFollowupDisplayed});}finally{busy=false;}return;}document.querySelector('#log').hidden=false;document.querySelectorAll('button:not(#session-menu):not(#conversation-new):not(#anran-return):not(#catalog-confirmation-open):not(#catalog-confirmation-close)').forEach(b=>b.disabled=true);const owner=addMessage('owner','店主',text);q.value='';const pending=addMessage('status','','正在处理，请稍候；相册或商品卡批量任务需要几分钟。');pending.setAttribute('role','status');
+try{const res=await postChat(text,undefined,false,albumFollowupDisplayed);const r=await res.json();if(refId.test(r.styleImageTurn?.id||'')){pending.remove();showUploadedImageTurn(r.styleImageTurn,r.styleImageTurn.job,owner);queueImageScan();return;}if(refId.test(r.styleVideoTurn?.id||'')){pending.remove();showReferenceTurn(r.styleVideoTurn);queueReferenceScan();return;}if(res.status===202&&jobIdOk(r.job?.id)){pending.remove();if(r.replayed){owner.remove();return;}clearAlbumFollowup();(r.job.kind==='catalog'||intent?.isCatalogIntent?.(text)||/分类结果.*商品卡/u.test(text)?catalogTracker:albumTracker).attach(text,r.job);return;}const failed=Boolean(r.error&&!r.reply);const answer=addMessage(failed?'status':'assistant',failed?'':'助手',stripReplyLinks(r.reply||r.error||'本次暂未完成'),null);if(failed)answer.setAttribute('role','status');if(r.tool==='image_replace_background'){pending.replaceWith(answer);}else{pending.remove();}if(r.catalogVideo&&r.replayed&&log.querySelector('[data-catalog-video-receipt]')){owner.remove();answer.remove();return;}
+ if(Array.isArray(r.invitationPreview))for(const item of r.invitationPreview){
+  if(typeof item?.label!=='string'||typeof item.href!=='string'||
+     !/^(?:\/catalog|\/gallery\?batch=[a-f0-9]{32}|\/style-video\/catalog-preview\/media\/[a-f0-9-]{36})$/u.test(item.href))continue;
+  const link=document.createElement('a');link.href=item.href;link.textContent=item.label;link.className='album-result';
+  link.dataset.invitationPreview='1';link.target='_blank';link.rel='noopener';answer.append(document.createElement('br'),link);
+ }
+ if(conversation&&r.catalogVideo?.state==='invited')clearAlbumFollowup();
+ if(r.catalogVideo)answer.dataset.catalogVideoReceipt='true';renderContentReply(r,answer);if(r.receipt?.status==='completed'){const target=r.tool==='album_classify_batch'?['/gallery','查看分好的照片 →']:r.tool==='catalog_create_or_read_card'&&r.receipt.result?.classificationMode==='deepseek_vision'?['/catalog','查看商品卡 →']:null;if(target){const a=document.createElement('a');a.className='album-result';a.href=target[0];a.target='_blank';a.rel='noopener';a.textContent=target[1];answer.append(document.createElement('br'),a);}}}
 catch{pending.textContent='连接暂时中断，请查看已有分类相册或商品卡，再重试。';}finally{view.scrollTop=view.scrollHeight;busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);}}
 
-const picks=[{"key":"album","icon":"pic","question":"帮我整理今天的照片","label":"相册整理","text":"把今天这批珠宝照片按实物分组，先不要建卡"},{"key":"catalog","icon":"bag","question":"帮我准备商品卡草稿","label":"商品档案","text":"根据刚才的分类结果，自动为每件建立一个结构化商品卡 JSON 文件，字段包括颜色、品类、类型、材质、形态，先保存草稿"},{"key":"sales","icon":"chat","question":"打开示例店铺销售接待","label":"销售接待"},{"key":"style","icon":"style","label":"风格内容"}];
-function makeChoice(item,full){
+const picks=[{"key":"album","icon":"pic","label":"相册整理","text":"把今天这批珠宝照片按实物分组，先不要建卡"},{"key":"catalog","icon":"bag","label":"商品档案","text":"根据刚才的分类结果，自动为每件建立一个结构化商品卡 JSON 文件，字段包括颜色、品类、类型、材质、形态，先保存草稿"},{"key":"sales","icon":"chat","label":"销售接待"},{"key":"style","icon":"style","label":"风格内容"}];
+function makeChoice(item){
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
  icon.setAttribute('class','ic');icon.setAttribute('aria-hidden','true');
  const ref=document.createElementNS(icon.namespaceURI,'use');ref.setAttribute('href','#'+item.icon);icon.append(ref);
- const b=document.createElement('button');b.type='button';b.className=full?'quick':'pill';b.dataset.preset=item.key;
- if(full){const badge=document.createElement('span');badge.className='badge';badge.append(icon);b.append(badge);}
- else b.append(icon);
- b.append(document.createTextNode(full?item.question:item.label));
- if(item.text)b.addEventListener('click',()=>{q.value=item.text;q.focus({preventScroll:true});});
+ const b=document.createElement('button');b.type='button';b.className='pill';b.dataset.preset=item.key;
+ b.append(icon,document.createTextNode(item.label));
+ if(item.text)b.addEventListener('click',()=>{
+  if(item.key==='album'&&(!conversationReady||busy||videoReads))return;
+  q.value=item.text;
+  if(item.key==='album'&&!messagePhotos?.hasDraft())document.querySelector('#form').requestSubmit();
+  else q.focus({preventScroll:true});
+ });
  return b;
 }
-for(const item of picks.slice(0,3)) document.querySelector('#suggestions').append(makeChoice(item,true));
-for(const item of picks) document.querySelector('#rail').append(makeChoice(item,false));
+for(const item of picks) document.querySelector('#rail').append(makeChoice(item));
 const styleEntry=document.querySelector('#rail [data-preset="style"]');
 styleEntry.setAttribute('aria-pressed','false');
 styleEntry.addEventListener('click',()=>{
  styleEntry.setAttribute('aria-pressed','true');
  q.focus({preventScroll:true});
 });
-for(const entry of document.querySelectorAll('#rail [data-preset]:not([data-preset="style"]),#suggestions [data-preset]')){
+for(const entry of document.querySelectorAll('#rail [data-preset]:not([data-preset="style"])')){
  entry.addEventListener('click',()=>styleEntry.setAttribute('aria-pressed','false'));
 }
 let messagePhotos=null;
-void import('/message-photo-ui.mjs').then(({setupMessagePhotos})=>{
- messagePhotos=setupMessagePhotos({q,addMessage,reveal:()=>{document.querySelector('#welcome').hidden=true;log.hidden=false}});
+photoReady=import('/message-photo-ui.mjs').then(async({setupMessagePhotos})=>{
+ if(hasThread&&!conversation)return [];
+ messagePhotos=setupMessagePhotos({q,addMessage,reveal:()=>{log.hidden=false},scopedURL,restore:!hasThread});
  document.querySelector('#message-photo-add').disabled=false;
  new MutationObserver(changes=>{
    if(changes.some(c=>[...c.addedNodes].some(n=>n.dataset?.photoMessageId))){queueReferenceScan();queueImageScan()}
  }).observe(log,{childList:true});
- queueReferenceScan(250);queueImageScan(250);
-},()=>{});
-document.querySelector('#form').onsubmit=e=>{
- e.preventDefault();const text=q.value.trim();
+ return messagePhotos.history();
+}).catch(()=>null);
+async function restoreConversation(){
+ log.hidden=false;
+ try{
+  if(!conversation)throw Error();
+  const photos=await photoReady;
+  const r=await scopedFetch(conversationAPI,{cache:'no-store'});
+  if(!r.ok||r.redirected)throw Error();
+  const {turns}=await r.json();
+  if(!Array.isArray(turns))throw Error();
+  const photoById=new Map((photos||[]).map(p=>[p.messageId,p]));
+  const latest={};
+  for(const t of turns)if(t.kind==='album'||t.kind==='catalog')latest[t.kind]=t.id;
+  const jobs=await Promise.all(turns.map(async t=>{
+   if(t.kind!=='album'&&t.kind!=='catalog')return null;
+   try{
+    const response=await scopedFetch('/api/'+t.kind+'-jobs/'+t.id,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    return response.ok?(await response.json()).job:null;
+   }catch{return null;}
+  }));
+  for(const [index,t] of turns.entries()){
+   if(t.kind==='welcome'){welcomeBubble=addMessage('assistant','助手',t.text,null,true);continue;}
+   if(t.kind==='photo'){
+    const p=photoById.get(t.id);
+    if(p){messagePhotos.show(p);photoById.delete(t.id);}
+    else{addMessage('owner','店主',t.text);addMessage('status','','这条照片消息暂不可用。');}
+    continue;
+   }
+   if(t.kind==='media')continue; // Existing in-thread media-turn polling supplies its anchored receipt.
+   addMessage('owner','店主',t.text);
+   if(t.kind==='chat'){
+    const data=t.data||{}, box=addMessage('assistant','助手',stripReplyLinks(data.reply||data.error||'这条消息尚未取得回执，没有自动重发。'));
+    if(data.catalogVideo)box.dataset.catalogVideoReceipt='true';
+    renderContentReply(data,box,{restoring:true});
+   }else if(latest[t.kind]===t.id&&jobs[index]){
+    (t.kind==='album'?albumTracker:catalogTracker).attach(t.text,jobs[index],true,t.data?.fromWelcome===true);
+   }else{
+    const j=jobs[index], names={accepted:'已受理',running:'正在处理',completed:'已完成',failed:'未完成'};
+    const box=addMessage('status','','较早的'+(t.kind==='album'?'相册':'商品卡')+'任务：'+(names[j?.status]||'原回执已过期或暂不可用。')+
+     (t.kind==='catalog'&&j?.status==='completed'?catalogConfirmationText(j.catalogConfirmation):''));
+    if(t.kind==='album'&&j?.status==='completed'&&/^[a-f0-9]{32}$/u.test(j.batchId||'')){
+     const link=document.createElement('a');link.className='album-result';link.href='/gallery?batch='+j.batchId;
+     link.textContent='查看该批分类 →';box.append(document.createElement('br'),link);
+    }
+   }
+   rememberFollowupBubble(t.data?.albumFollowupShown);
+  }
+  // A stored photo receipt remains visible if a shutdown interrupted its separate index write.
+  for(const p of photoById.values())messagePhotos.show(p);
+  if(turns.length)closeWelcome();
+  else if(!log.childElementCount&&welcomeState==='closed')addMessage('status','','尚未查到已保存的消息；没有自动重发。');
+  conversationReady=true;
+  showWelcome();
+  queueReferenceScan();queueImageScan();
+  void confirmationUI.refresh();
+ }catch{
+  addMessage('status','','这条对话暂不可用。请返回原来的对话，或新建对话。');
+ }
+}
+async function restoreLegacyFollowups(){
+ try{
+  await photoReady;
+  const r=await fetch(conversationAPI+'?followup=1',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+  if(!r.ok||r.redirected)return;
+  const {turns}=await r.json();
+  const latestCatalog=turns.findLast(t=>t.kind==='catalog')?.id;
+  for(const t of turns){
+   const shown=t.data?.albumFollowupShown;
+   if(!shown)continue;
+   let album=albumTracker.bubbleFor(shown.sourceAlbumJobId);
+   if(!album){
+    album=addMessage('status','','整理完成，共 '+shown.total+' 张照片。');
+    album.classList.add('album-summary','msg--album-summary');
+   }
+   const invitation=rememberFollowupBubble(shown);
+   album.after(invitation);log.hidden=false;
+   const response=turns.find(x=>x.data?.albumFollowupSource===shown.sourceAlbumJobId);
+   if(!response)continue;
+   const answer=addMessage('owner','店主',response.text);
+   invitation.after(answer);
+   if(response.kind==='chat'){answer.after(addMessage('assistant','助手',response.data.reply));continue;}
+   let result=catalogTracker.bubbleFor(response.id);
+   if(!result&&response.id===latestCatalog&&!catalogTracker.lastId()){
+    const status=await fetch('/api/catalog-jobs/'+response.id,{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    const {job}=status.ok?await status.json():{};
+    if(job){catalogTracker.attach(response.text,job,true);result=catalogTracker.bubbleFor(job.id);}
+   }
+   if(result)answer.after(result);
+  }
+ }catch{} // Preserve the former bare-homepage task/media restore if the history read fails.
+}
+if(hasThread)void restoreConversation();
+else legacyFollowupsReady=restoreLegacyFollowups();
+queueReferenceScan(250);queueImageScan(250);
+// History paints first when available; a slow or failed read must not strand an empty visit.
+// Any real/restored message removes the fallback via addMessage and closes its invitation.
+setTimeout(showWelcome,1800);
+document.querySelector('#form').onsubmit=async e=>{
+ e.preventDefault();if(!conversationReady)return;await legacyFollowupsReady;await flushFollowupWrite();const text=q.value.trim();
  if(messagePhotos?.hasDraft()){
    if(busy||videoReads)return;
-   busy=true;void messagePhotos.send(text).finally(()=>{busy=false});
- }else run(text);
+   const displayed=displayedAlbumFollowup();
+   busy=true;
+   try{
+    if(displayed&&!(await postAlbumFollowupLeave(displayed.sourceAlbumJobId,displayed)).ok)throw Error('history unavailable');
+    closeWelcome();clearAlbumFollowup();
+    await messagePhotos.send(text,{welcomeShown:welcomeWasShown()});
+   }catch{addMessage('status','','追问记录暂未保存，已保留照片和文字，请重试。');}
+   finally{busy=false;}
+ }else if(text&&!busy&&!albumTracker.handleReviewReply(text)){
+   if(conversation){
+    await welcomeWrite;
+    await videoInquiryWrite;
+    if(!busy)run(text,displayedAlbumFollowup());
+    return;
+   }
+   if(await handleAlbumFollowup(text))return;
+   const displayed=displayedAlbumFollowup();
+   clearAlbumFollowup();
+   if(!handleWelcomeReply(text)){closeWelcome();run(text,displayed);}
+ }
 };
 </script><script src="/demo/launch.js"></script></body></html>

@@ -33,5 +33,17 @@ export function isCatalogIntent(text){
   if(/[?？]/u.test(clean))return false;
   const flat=clean.replace(/\s+/gu,'');
   if(catRecord.test(flat.replace(/[，,。.!！、]/gu,'')))return true;
-  return catExplicit.test(flat.replace(/[。.!！]+$/u,''));
+  const command=flat.replace(/[。.!！]+$/u,'');
+  if(/^(?:请|帮我)?先(?:建(?:立)?|做|完善)(?:本批|这批)?商品卡(?:草稿)?(?:[，,]未确认的?(?:先)?保留待核实)?$/u.test(command))return true;
+  return catExplicit.test(command);
+}
+
+export const catalogFollowupCommand='按本批分类结果批量同步到商品卡';
+export function albumFollowupAction(text){
+  if(typeof text!=='string'||text.length>80)return null;
+  const s=text.normalize('NFKC').trim().replace(/[。.!！]+$/u,'');
+  if(/^(?:先)?跳过(?:这些|本批)?(?:待确认(?:项|照片)?|未确认(?:项|照片)?)?$/.test(s))return 'skip';
+  if(/^(?:暂时|先)?(?:不用了?|不需要|稍后(?:再说|再建)?|先别建卡)$/.test(s))return 'decline';
+  if(/^(?:可以(?:的)?|好的?|行|继续(?:建卡|完善商品卡(?:草稿)?)|同意)$/.test(s))return 'accept';
+  return null;
 }

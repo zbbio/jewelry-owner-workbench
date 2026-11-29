@@ -19,14 +19,31 @@ export function createReferenceVideoProvider({assetStateDir,enableRealSubmit=fal
   return fetchImpl(url,options);
  };
  const read=createArkVideoProvider({apiKey,fetchImpl:fullTransport});
- async function submit({photoId,productPath,productSha256,referencePath,referenceSha256,prompt,requestKey}={}){
+ const preparations=new WeakMap();
+ function resolveReference(sha,group,bytes,load){
+  const prior=group&&preparations.get(group);
+  if(prior){
+   if(prior.sha!==sha)throw error('REFERENCE_VIDEO_SUBMIT_CONFIGURATION');
+   return prior.ready;
+  }
+  const ready=load(bytes).catch(e=>{
+   const reasons={'ARK_REFERENCE_SIGNED_URL_EXPIRED':'EXPIRED','ARK_REFERENCE_DOWNLOAD_HTTP_403':'ACCESS_DENIED',
+    'NONOFFICIAL_REFERENCE_MEDIA_URL':'URL_UNTRUSTED','ARK_REFERENCE_REMOTE_HASH_MISMATCH':'SOURCE_MISMATCH'};
+   const reason=Object.hasOwn(reasons,e?.code)?reasons[e.code]:'UNAVAILABLE';
+   throw error('VIDEO_REFERENCE_PREPARE_'+reason);
+  });
+  if(group)preparations.set(group,{sha,ready});
+  return ready;
+ }
+ async function submit({photoId,productPath,productSha256,referencePath,referenceSha256,prompt,requestKey,referenceGroup}={}){
   if(enableRealSubmit!==true)throw error('REFERENCE_VIDEO_POST_DISABLED');
   if(typeof assetStateDir!=='string'||!assetStateDir||!entity.test(photoId||'')||!pin.test(productSha256||'')||!pin.test(referenceSha256||''))
    throw error('REFERENCE_VIDEO_SUBMIT_CONFIGURATION');
-  const upstream=createArkVideoProvider({apiKey,enableRealSubmit:true,fetchImpl:fullTransport,
+  const upstream=createArkVideoProvider({apiKey,enableRealSubmit:true,fetchImpl:fullTransport,refreshExpiredReference:true,
     expectedReferenceSha256:referenceSha256,expectedProductSha256:{[photoId]:productSha256},
     assetStatePath:join(assetStateDir,referenceSha256+'.json')});
-  return upstream.submit({productId:photoId,productPath,referencePath,prompt,requestKey});
+  return upstream.submit({productId:photoId,productPath,referencePath,prompt,requestKey,
+   resolveReference:(bytes,load)=>resolveReference(referenceSha256,referenceGroup,bytes,load)});
  }
  return {capabilities:Object.freeze({model:VIDEO_MODEL,mode:'edit',durationMode:'full_reference'}),submit,get:read.get,download:read.download};
 }

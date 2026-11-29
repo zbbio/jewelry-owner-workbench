@@ -55,6 +55,11 @@ def publish(source,output,key,call_vision,categories):
             p=inputs/original.name
             shutil.copyfile(original,p)
             hashes[p.name]=digest(p)
+        source_pin=os.getenv('MVP_ALBUM_SOURCE_FINGERPRINT')
+        if source_pin:
+            snapshot=json.dumps(sorted(hashes.items()),ensure_ascii=False,separators=(',',':')).encode('utf8')
+            if hashlib.sha256(snapshot).hexdigest()!=source_pin:
+                raise ValueError('ALBUM_INPUT_CHANGED_BEFORE_RUN')
         expected={p.name for p in files}
         copies=sorted(inputs.iterdir(),key=lambda p:p.name)
         observations={}

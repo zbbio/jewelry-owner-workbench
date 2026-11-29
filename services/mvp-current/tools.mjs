@@ -79,7 +79,7 @@ async function executeUnlocked(name, args = {}) {
   }
   if (name !== "album_classify_batch" || args.mode !== "vision") return executeTool(name, args);
   try {
-    const {stdout}=await execFileAsync(python,["-X","utf8","-B",visionScript,visionSource,visionOutput],{env:{...process.env,MVP_NODE:process.execPath},maxBuffer:2*1024*1024,timeout:20*60*1000});
+    const {stdout}=await execFileAsync(python,["-X","utf8","-B",visionScript,visionSource,visionOutput],{env:{...process.env,MVP_NODE:process.execPath,MVP_ALBUM_SOURCE_FINGERPRINT:args.expectedSourceFingerprint||''},maxBuffer:2*1024*1024,timeout:20*60*1000});
     const result=JSON.parse(stdout.trim().split(/\r?\n/).filter(Boolean).at(-1));
     if(result.publishStatus!=="published")throw Error("ALBUM_NOT_PUBLISHED");
     delete result.resultRoot;delete result.manifestPath;

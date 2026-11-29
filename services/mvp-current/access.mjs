@@ -1,4 +1,4 @@
-import {randomBytes,createHmac,scryptSync,timingSafeEqual} from 'node:crypto';
+import {randomBytes,createHmac,createHash,scryptSync,timingSafeEqual} from 'node:crypto';
 const html=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const required=process.env.MVP_AUTH_REQUIRED==='1';
 const password=process.env.MVP_ACCESS_PASSWORD||'';
@@ -42,4 +42,87 @@ export async function allowRequest(req,res){
   if(req.method==='GET'){res.writeHead(303,{'location':'/login?next='+encodeURIComponent(cleanNext(req.url))});res.end();}
   else{res.writeHead(401,{'content-type':'application/json; charset=utf-8'});res.end('{"error":"请先登录演示"}');}
   return false;
+}
+
+// A separate proof for one existing conversation/task, never the general login cookie.
+const ownerVideoEnabled=!required&&process.env.MVP_OWNER_VIDEO_ENTRY==='1';
+function ownerVideoOptions(){
+ if(!ownerVideoEnabled)return null;
+ let origin;
+ try{origin=new URL(process.env.MVP_OWNER_VIDEO_ORIGIN||'');}catch{throw Error('OWNER_VIDEO_ENTRY_CONFIG');}
+ const port=Number(process.env.MVP_OWNER_VIDEO_HTTPS_PORT);
+ const cert=process.env.MVP_OWNER_VIDEO_TLS_CERT, key=process.env.MVP_OWNER_VIDEO_TLS_KEY;
+ if(origin.protocol!=='https:'||origin.href!==origin.origin+'/'||origin.username||origin.password||
+    !Number.isSafeInteger(port)||port<1||port>65535||!cert||!key||
+    (process.env.MVP_SESSION_SECRET||'').length<32||(process.env.MVP_OWNER_VIDEO_PASSWORD||'').length<24||process.env.MVP_OWNER_VIDEO_PASSWORD.length>256)
+   throw Error('OWNER_VIDEO_ENTRY_CONFIG');
+ return {origin:origin.origin,host:origin.host,port,cert,key};
+}
+export const ownerVideoTls=ownerVideoOptions();
+const ownerVideoHash=ownerVideoTls?scryptSync(process.env.MVP_OWNER_VIDEO_PASSWORD,salt,32):null;
+const leaseCookie='__Host-mvp_owner_video', browserCookie='__Host-mvp_owner_video_browser';
+const secureAttributes='; Path=/; HttpOnly; Secure; SameSite=Strict';
+const ttl=30*60*1000, ownerVideoAttempts=[];
+const hex=/^[a-f0-9]{64}$/u;
+const named=/^[a-f0-9]{32}$/u;
+const digest=v=>createHash('sha256').update(v).digest('hex');
+function singleCookie(req,name){
+ const found=(req.headers.cookie||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'='));
+ return found.length===1?found[0].slice(name.length+1):null;
+}
+function trustedOwnerVideoTransport(req){
+ const site=req.headers['sec-fetch-site'], origin=req.headers.origin;
+ // The TLS socket, not a forwarded header, is the trust boundary.
+ return ownerVideoTls&&req.socket.encrypted===true&&req.headers.host?.toLowerCase()===ownerVideoTls.host&&
+   (!site||site==='same-origin'||site==='none')&&
+   (req.method==='POST'?origin===ownerVideoTls.origin:!origin||origin===ownerVideoTls.origin);
+}
+const leaseSign=encoded=>sign('owner-video:v1:'+ownerVideoTls.origin+':'+encoded);
+export function readOwnerVideoLease(req,browsers){
+ if(!trustedOwnerVideoTransport(req))return null;
+ const marker=singleCookie(req,browserCookie), proof=singleCookie(req,leaseCookie);
+ if(!hex.test(marker||'')||!proof||!/^[A-Za-z0-9_-]{100,700}\.[a-f0-9]{64}$/u.test(proof))return null;
+ const [encoded,mac]=proof.split('.');
+ if(!timingSafeEqual(Buffer.from(mac,'hex'),Buffer.from(leaseSign(encoded),'hex')))return null;
+ try{
+  const p=JSON.parse(Buffer.from(encoded,'base64url'));
+  return Number.isSafeInteger(p.expires)&&p.expires>Date.now()&&p.marker===digest(marker)&&
+    browsers.includes(p.browser)&&named.test(p.conversation)&&hex.test(p.job)&&named.test(p.batch)&&hex.test(p.revision)?p:null;
+ }catch{return null;}
+}
+export async function handleOwnerVideoEntry(req,res,url,findTarget){
+ if(url.pathname!=='/owner-video/login')return false;
+ // Keep the native form's same-origin Origin header without sending account URLs cross-origin.
+ const headers={'cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff',
+  'content-security-policy':"default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"};
+ const note=(status,text)=>{res.writeHead(status,{...headers,'content-type':'text/plain; charset=utf-8'});res.end(text);return true;};
+ if(!trustedOwnerVideoTransport(req))return note(404,'店主视频入口不可用。');
+ const conversation=url.searchParams.get('conversation'),job=url.searchParams.get('job');
+ if([...url.searchParams].length!==2||!named.test(conversation||'')||!hex.test(job||''))return note(404,'原会话或任务不可用。');
+ const target=findTarget(conversation,job);
+ if(!target)return note(404,'原会话或任务不可用。请使用保存原会话的浏览器。');
+ if(req.method==='GET'){
+  if(!hex.test(singleCookie(req,browserCookie)||''))res.setHeader('set-cookie',browserCookie+'='+randomBytes(32).toString('hex')+secureAttributes);
+  res.writeHead(200,{...headers,'content-type':'text/html; charset=utf-8'});
+  res.end('<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>店主视频授权</title><h1>店主视频授权</h1><p>只验证这次商品卡任务的店主身份。登录不会制片，也不会修改商品卡。</p><form method="post" action="/owner-video/login?conversation='+conversation+'&amp;job='+job+'"><label for="owner-password">店主视频口令</label><input type="password" id="owner-password" name="password" autocomplete="current-password" required maxlength="256"><button type="submit">验证后返回原对话</button></form></html>');
+  return true;
+ }
+ if(req.method!=='POST')return note(405,'此入口只接受查看或提交验证。');
+ const marker=singleCookie(req,browserCookie);
+ if(!hex.test(marker||'')||!/^application\/x-www-form-urlencoded(?:;|$)/iu.test(req.headers['content-type']||''))
+  return note(403,'请从受保护的原入口验证。');
+ const now=Date.now();
+ while(ownerVideoAttempts.length&&ownerVideoAttempts[0]<=now-60000)ownerVideoAttempts.shift();
+ if(ownerVideoAttempts.length>=8){res.setHeader('retry-after','60');return note(429,'请稍后再试。');}
+ ownerVideoAttempts.push(now);
+ const fields=new URLSearchParams(await readBody(req,2048)),value=fields.get('password');
+ if([...fields].length!==1||!value||value.length>256||!timingSafeEqual(scryptSync(value,salt,32),ownerVideoHash))
+  return note(401,'店主验证失败。');
+ const current=findTarget(conversation,job);
+ if(!current||current.batch!==target.batch||current.revision!==target.revision||current.browser!==target.browser)
+  return note(409,'原任务已变化，请回到原对话。');
+ const encoded=Buffer.from(JSON.stringify({...current,conversation,job,marker:digest(marker),expires:Date.now()+ttl})).toString('base64url');
+ res.writeHead(303,{...headers,location:'/?conversation='+conversation,
+  'set-cookie':leaseCookie+'='+encoded+'.'+leaseSign(encoded)+secureAttributes+'; Max-Age='+ttl/1000});
+ res.end();return true;
 }

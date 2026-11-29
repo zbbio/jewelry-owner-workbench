@@ -95,7 +95,7 @@ function readImageBody(req,res){
  });
 }
 function matchesMagic(bytes,type){
- if(type==='image/jpeg')return bytes.length>=4&&bytes.subarray(0,3).equals(Buffer.from([0xff,0xd8,0xff]))&&bytes.readUInt16BE(bytes.length-2)===0xffd9;
+ if(type==='image/jpeg')return bytes.length>=4&&bytes.subarray(0,3).equals(Buffer.from([0xff,0xd8,0xff]));
  if(type==='image/png')return bytes.length>=20&&bytes.subarray(0,8).equals(Buffer.from('89504e470d0a1a0a','hex'))&&bytes.subarray(-12).equals(Buffer.from('0000000049454e44ae426082','hex'));
  return bytes.length>=12&&bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP'&&bytes.readUInt32LE(4)===bytes.length-8;
 }
@@ -142,7 +142,7 @@ function inspect(bytes,type,python){
 }
 const metadata='id,sha256,type,bytes,width,height';
 const assetRef=row=>({id:row.id,sha256:row.sha256,contentType:row.type,bytes:row.bytes,width:row.width,height:row.height,url:assetPath+'/'+row.id,thumbnailUrl:assetPath+'/'+row.id+'/thumbnail'});
-export function openMessagePhotos({dir,python,secure=false}){
+export function openMessagePhotos({dir,python,secure=false,scopeFor=(req,scope)=>scope,onMessage,onTurn}){
  mkdirSync(dir,{recursive:true,mode:0o700});
  const file=path.join(dir,'photos.sqlite');
  const db=new DatabaseSync(file);
@@ -244,7 +244,11 @@ export function openMessagePhotos({dir,python,secure=false}){
     return json(res,replay?200:201,{asset:assetRef(row)});
    }catch(e){return sendError(res,e)}finally{running--}
  }
- function getScope(req){return sameSite(req)?scopeOf(req,photoCookiePolicy(req,secure).name):null}
+ function browserScope(req){return sameSite(req)?scopeOf(req,photoCookiePolicy(req,secure).name):null}
+ function getScope(req){const scope=browserScope(req);return scope?scopeFor(req,scope):null}
+ function ownerVideoBrowsers(req){
+  return [scopeOf(req,secureCookieName),scopeOf(req,demoCookieName)].filter(Boolean);
+ }
  const noPrivate=({scopeKey,...turn})=>turn;
  function pinnedPhoto(scope,photoId){
    const row=bindPhoto.get(scope,photoId);
@@ -304,6 +308,7 @@ export function openMessagePhotos({dir,python,secure=false}){
      const row=recentMessage.get(scope), anchor=row?JSON.parse(row.payload):null;
      const key=sha(JSON.stringify([text,anchor?.messageId])).slice(0,32).replace(/^(........)(....)(....)(....)(............)$/,'$1-$2-$3-$4-$5');
      const turn=queueTurn(lane,scope,requestId||key,text,anchor,dispatch,false);
+     onTurn?.(req,turn);
      return json(res,200,{reply:turn.reply,[lane.turnProp]:turn});
    }catch(e){return sendError(res,e)}
  }
@@ -338,7 +343,8 @@ export function openMessagePhotos({dir,python,secure=false}){
      save.run(scope,requestId,signature,JSON.stringify(message));created=true;
      return message;
     });
-     const lane=video?videoLane:image?imageLane:null;
+     onMessage?.(req,out);
+    const lane=video?videoLane:image?imageLane:null;
     // A receipt created before this workflow existed is not permission to enqueue on replay.
     const turn=lane&&(lane!==imageLane||created||lane.find.get(scope,requestId))?
       queueTurn(lane,scope,requestId,text,out,video?dispatch:imageDispatch,true):null;
@@ -350,7 +356,7 @@ export function openMessagePhotos({dir,python,secure=false}){
    if(p!==historyPath&&p!==videoTurnsPath&&p!==imageTurnsPath&&p!==assetPath&&!p.startsWith(assetPath+'/'))return false;
    const method=req.method;
    if(!sameSite(req)){if(method==='POST')req.resume();return json(res,403,{error:'请从当前页面访问照片。'})}
-   const policy=photoCookiePolicy(req,secure),scope=scopeOf(req,policy.name);
+   const policy=photoCookiePolicy(req,secure),rawScope=scopeOf(req,policy.name),scope=scopeFor(req,rawScope);
    try{
     if((p===videoTurnsPath||p===imageTurnsPath)&&method==='GET'){
      const lane=p===imageTurnsPath?imageLane:videoLane;
@@ -358,7 +364,7 @@ export function openMessagePhotos({dir,python,secure=false}){
      return json(res,200,{turns:lane.list.all(scope).reverse().map(row=>noPrivate(readTurn(row,lane)))});
     }
     if(p===historyPath&&method==='GET'){
-     if(!scope)issuePhotoScope(res,policy);
+     if(!rawScope)issuePhotoScope(res,policy);
      return json(res,200,{messages:scope?getHistory.all(scope).map(x=>JSON.parse(x.payload)):[]});
     }
     if(p===assetPath&&method==='POST')return await upload(req,res,scope,policy);
@@ -373,5 +379,5 @@ export function openMessagePhotos({dir,python,secure=false}){
    }catch(e){return sendError(res,e)}
  }
  return {handle,receive,referenceVideo:(...args)=>followTurn(videoLane,...args),
-  uploadedImage:(...args)=>followTurn(imageLane,...args),getScope,photoRoot,close:()=>db.close()};
+  uploadedImage:(...args)=>followTurn(imageLane,...args),getScope,browserScope,ownerVideoBrowsers,photoRoot,close:()=>db.close()};
 }
