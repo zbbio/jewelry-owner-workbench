@@ -1,0 +1,360 @@
+{
+  "deployedRelease": "20261130-pending-context-r1",
+  "scope": "Public runtime files; fingerprints describe Git blobs, not private data. Manifest excludes itself.",
+  "files": [
+    {
+      "file": "access.mjs",
+      "bytes": 10244,
+      "sha256": "c914d98e438dbe7728740cfa47afabae7af32dd3604703b8fdf1ac41577fe56b",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "agent.mjs",
+      "bytes": 11940,
+      "sha256": "a120582cdfb44c08724c9eec7d31f50c1098e05c8348a06197c060d15d1fa453",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "album-facets.mjs",
+      "bytes": 4135,
+      "sha256": "08ee1ec17c7d4fb4e95dc6d4b892fb472cf86f8e571e4fa9a5db6ae398e5fb48",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "album-intent.mjs",
+      "bytes": 3832,
+      "sha256": "fc1514c166c9712ce425572f997dd8ee9863dd3db4fb6bd2992199a55b894372",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "album-jobs.mjs",
+      "bytes": 29528,
+      "sha256": "2d4d7f554fbdb275bf76e5630040b6bf113ebcbd82edf22b354fa620e1bfdac2",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "album-join-source.mjs",
+      "bytes": 1356,
+      "sha256": "25ea6a958e95eaa963fb8387d3cd7272241c5e4fb14f8763fffcbb8851a75da7",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "album-map.mjs",
+      "bytes": 3230,
+      "sha256": "9a7d04b0efbc2851e13d62810a080b388e92d0e784e1018a9560a112aba0e5af",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "album-review.mjs",
+      "bytes": 8738,
+      "sha256": "dc9933acb8224a1db0c92ef6ad9985a90c91a7d72da739a2cef1c84e0519e68b",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "album_publish.py",
+      "bytes": 6404,
+      "sha256": "688d5a71e5e97a3f72681f1fe9a6636c9602b8fd61634abbb1aab75a96f296d7",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "anran-cloud.mjs",
+      "bytes": 13650,
+      "sha256": "081bed770f3cf0d94607148780abaad6c9866dcaa34bd3ec0a77b6bc889f1748",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "anran-launch.js",
+      "bytes": 3347,
+      "sha256": "a8b921588329c966a85f4df6e461ef781d59d3d0d9042a4f1c691fec71e8e9bf",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "anran-owner.html",
+      "bytes": 1179,
+      "sha256": "fb231a782bb6d57ee4055ba49f8598ae4193dbe4a9c84a1d33b3de40bfc1951d",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "anran-sales.mjs",
+      "bytes": 4009,
+      "sha256": "76ee1e28bd9247fd43af693e7b426bd0bab0f82e971ee3d47070ae8f13b91755",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "anran-support.css",
+      "bytes": 3729,
+      "sha256": "c6970d8e344af61e24dff576ef0894eef4c879c0e66a635797061d26ad0a0a66",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "anran-support.js",
+      "bytes": 8424,
+      "sha256": "fcdcba9ea02f786c41bb0ea6715e10c520df96be4e03668d4d66a1fed7577e28",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "assets/anran-storefront.html",
+      "bytes": 787,
+      "sha256": "9e75143fb22b475e04285449d904836c3ee69351a8eb8502537891300b87298e",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "catalog-display-copy.mjs",
+      "bytes": 732,
+      "sha256": "a5041adc0f134936a3709c7e9e875aa0e9466180c092f785151895bb6ebeb42a",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "catalog-followup-video.mjs",
+      "bytes": 36470,
+      "sha256": "ed969263c824cb9aaedfe7795667bb9e5f4c344e0ffa781d14968ff64d95c421",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "catalog-page.mjs",
+      "bytes": 7178,
+      "sha256": "3a3eb02467388e61fbf52337922104e8debd963bc8d8bcbb3c8d296d4e48e62d",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "catalog-projection.mjs",
+      "bytes": 9996,
+      "sha256": "5f2d6660acbb83fcdee91c77af0f0a42476ad3de164ab26c46e438209e8c5766",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "catalog_build_cards.py",
+      "bytes": 8267,
+      "sha256": "69e7d92adb2a373df57ea335c4970d6bd80efb6d6106ed63ff17ab6de3d0f715",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "image-background-agent.mjs",
+      "bytes": 5562,
+      "sha256": "36f6190b2c2f2befed26c765afa61832cf7a200cc3abffe14b67873513c6cc09",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "image-background-http.mjs",
+      "bytes": 6841,
+      "sha256": "8a12c48c46eef5176ff38524e380aedd010604e16cec9940657692e54f9481b6",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "image-background-plan.mjs",
+      "bytes": 8125,
+      "sha256": "78b1bd447e5872e4cb81dcc5d94106a4f65682b6ba9aced0f4891a8249258690",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "image-background-provider.mjs",
+      "bytes": 10170,
+      "sha256": "e14232bd6e448a58c3960b32e17df3caf8a44e738397291264275552a2ee2016",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "image-background-service.mjs",
+      "bytes": 12196,
+      "sha256": "906b89af23c68c2e7a3858255ff92aece5a60ed9e90c3963737baca16a6da133",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "image-viewer.mjs",
+      "bytes": 12771,
+      "sha256": "2217ac1a5f1a6d2b64e3d06b7a7f53be578f6c393a1e3914d6d96d46a2be880c",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "index.html",
+      "bytes": 87629,
+      "sha256": "99725d3579db2e7420700da45da64e7dd32e5d9603578cc6a08e1d7e6035e567",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "message-photo-ui.mjs",
+      "bytes": 7177,
+      "sha256": "f10f871a8d3ebb3ee9719e8bd0d2e6c6c654727d63f1980f9d45a5c17d0faac6",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "message-photos.mjs",
+      "bytes": 26241,
+      "sha256": "3afb0241dab4469065aa3d99030f079d16e0b32b73ddbaff259aa150009ae11d",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "owner-conversations.mjs",
+      "bytes": 7244,
+      "sha256": "e212c0694063ce0e80de5ed407c8d8d142268304ae95d13d634a915c740b3b63",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "package-lock.json",
+      "bytes": 49829,
+      "sha256": "e60f3349ee25fce7a5e7f098d3af617f0964b66bc370442c003cb3c059076307",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "package.json",
+      "bytes": 273,
+      "sha256": "4b8fffb8c3ae741d91441d65441cd24329d9297b2e509cfc413b98c1cb952832",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "paths.mjs",
+      "bytes": 687,
+      "sha256": "de7901d78cea4028ab14d0e5f48b90b22d98e7670a3fcf7ec989f964c50c4953",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "reference-video-agent.mjs",
+      "bytes": 8855,
+      "sha256": "f60b8d49014cfae028dc799d07242a799d614c5f4b32248fe35f5ce98da863f7",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "reference-video-finish.py",
+      "bytes": 7763,
+      "sha256": "d6d6c71f902983bc77ddfd605aa687c572a3fd8258728d06a91cf139f63bc00b",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "reference-video-guard.py",
+      "bytes": 4873,
+      "sha256": "4a1eb838ee8cc89adc5f18a535ec59b4b0bff2b8a6f88703c1032ca270f06422",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "reference-video-photo-identity.py",
+      "bytes": 3107,
+      "sha256": "a734d1f8c78db087a1d5971c7599d698e2006178a10c8782fbbde7304f6bddde",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "reference-video-provider.mjs",
+      "bytes": 2921,
+      "sha256": "2a4fb78744905b6d8e27ce70a9066157278353d79ce30125d2785242e770475f",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "reference-video-service.mjs",
+      "bytes": 41878,
+      "sha256": "47267b0ee4c42e8aad4505deeddd75c9359cbb8faf680547b34d696c16b7ab71",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "requirements.txt",
+      "bytes": 31,
+      "sha256": "9edd40aef2c527f17a897a0a085263d8d46d2d10ae225272bfe7763d30c8a373",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "sales-data.json",
+      "bytes": 1590,
+      "sha256": "0a71af31ada60025c77aa2d3f35d2ddace72b480900b04a9ff5b14529de211a9",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "sales.mjs",
+      "bytes": 11426,
+      "sha256": "b3e01282bd677e0e3feec53e8509979b51b94c56a3bdefec1e2a27d569413ea4",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "server.mjs",
+      "bytes": 68721,
+      "sha256": "b4389d2a038baa9206d641660986b51a24775b325c19934b2ceee260d1d5decd",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "store-chat.mjs",
+      "bytes": 581,
+      "sha256": "95ecb73c3413f4d062320023fbaac0eac971053271848d40491d68a8cfb03dc1",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "taxonomy.json",
+      "bytes": 3191,
+      "sha256": "16631c686ff4d5550ae5ffe4e72c7f10823d02052bf2263bd595b06a7683f421",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "taxonomy.mjs",
+      "bytes": 3393,
+      "sha256": "d863bf1ce005f183b134428360bf7da76ef99a512684d8139cfc402617c83f33",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "test-access.mjs",
+      "bytes": 2466,
+      "sha256": "705363a895f94aa21b8b2405cea439c7b04b019b51add9ad6c3bf1b7f44e5f2f",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "test-catalog.mjs",
+      "bytes": 2909,
+      "sha256": "d679dc3f40ff7fb7cf8f3c93c2836dec1f5f2f4a0257136a34716d22bb7f4a39",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "test-gallery.mjs",
+      "bytes": 2631,
+      "sha256": "54f7a8da47c374c449ecf990682737dc3fb618048cb50bc64649548273014583",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "test-portability.mjs",
+      "bytes": 3259,
+      "sha256": "d5e961113583bf8cb06845e0672a25d5c665285da762e6e905ade13a4e85b074",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "test.mjs",
+      "bytes": 721,
+      "sha256": "83e6e2583bf9392fc83159fb850831a1d446fbe7bd727643c617c95aa62322ff",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "tools.mjs",
+      "bytes": 7315,
+      "sha256": "edf50fc9d9b33ac6415870a4a4a5a77c2e77118f541fdaefa3b5e90c673d4182",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "uploaded-image-agent.mjs",
+      "bytes": 5714,
+      "sha256": "ddda1957dbddd5e7f4944a4f74e248c7de9f85ee9a7afe442e372c9e35a506b8",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "uploaded-image-workflow.mjs",
+      "bytes": 13370,
+      "sha256": "62160a7a8d8851867b37f4fc0f6615aefbc600295335ee349cc1754144b69ff2",
+      "sameBytesAsDeployment": true
+    },
+    {
+      "file": "video-agent.mjs",
+      "bytes": 10919,
+      "sha256": "d31864bafc8e7a1d3d725e92b47826fa3e178852797f88f305ab45beccb1e7d6",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "video-provider.mjs",
+      "bytes": 9602,
+      "sha256": "5e96c46c393d434f48cec2ae8d0bfd9c807f0a7343f12ccd542f2bd8d13af765",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "video-service.mjs",
+      "bytes": 23786,
+      "sha256": "100a296c6c853bed0e79edc95af8da669d1e8024099d82f65b5edc74863dc616",
+      "sameBytesAsDeployment": false
+    },
+    {
+      "file": "vision_classify.py",
+      "bytes": 4705,
+      "sha256": "1493c3e46556959734cd0250096457dfcb2ce083b99f832b964b5491c64a8efb",
+      "sameBytesAsDeployment": true
+    }
+  ]
+}
